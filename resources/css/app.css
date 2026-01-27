@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aditya-primary: #F56453;
+  --color-aditya-secondary: #F27D51;
+  --color-aditya-light: #FFF6F1;
+  --color-aditya-dark: #000000;
+}
