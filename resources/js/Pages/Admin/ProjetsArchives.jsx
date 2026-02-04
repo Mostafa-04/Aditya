@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Inertia } from "@inertiajs/inertia";
-import { usePage } from "@inertiajs/inertia-react";
+import { usePage, router } from "@inertiajs/react";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { 
@@ -48,7 +47,7 @@ function ArchivedProjects({ projets: initialProjects }) {
     setSelectedProjects([]);
     
     try {
-      Inertia.reload({ only: ['archivedProjects'] }, {
+      router.reload({ only: ['archivedProjects'] }, {
         preserveScroll: true,
         preserveState: true,
         onFinish: () => {
@@ -142,7 +141,7 @@ function ArchivedProjects({ projets: initialProjects }) {
 
     setRestoringId(id);
     try {
-      await Inertia.put(`/projets/archive/${id}`, {}, {
+      await router.put(`/projets/archive/${id}`, {}, {
         preserveScroll: true,
         preserveState: true,
         onSuccess: () => {
@@ -237,7 +236,7 @@ function ArchivedProjects({ projets: initialProjects }) {
     try {
       // Restaurer chaque projet sélectionné avec Inertia
       
-        await Inertia.post(`/projets/bulk-archive`, {ids: selectedProjects}, {
+        await router.post(`/projets/bulk-archive`, {ids: selectedProjects}, {
           preserveScroll: true,
           preserveState: true
         });

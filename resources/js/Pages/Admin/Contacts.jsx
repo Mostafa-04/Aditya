@@ -1,7 +1,6 @@
 // resources/js/Pages/Admin/Contacts.jsx
 import React, { useState, useEffect } from "react";
-import { Inertia } from "@inertiajs/inertia";
-import { usePage } from "@inertiajs/inertia-react";
+import { usePage, router } from "@inertiajs/react";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import {
@@ -58,7 +57,7 @@ function Contacts({ contacts: initialContacts }) {
   const markAsRead = async (id) => {
     try {
       // Route optionnelle - si vous n'avez pas cette route, commentez cette ligne
-      // await Inertia.patch(`/contacts/${id}/read`);
+      // await router.patch(`/contacts/${id}/read`);
     } catch (error) {
       console.error("Failed to mark as read:", error);
     }
@@ -106,7 +105,7 @@ function Contacts({ contacts: initialContacts }) {
     try {
       setArchiveLoading(true);
       // Utilisez la même route que dans votre code original
-      await Inertia.delete(`/contacts/${id}`);
+      await router.delete(`/contacts/${id}`);
       
       setSelectedMessage(null);
       setMessages(prev => prev.filter(msg => msg.id !== id));
@@ -155,7 +154,7 @@ function Contacts({ contacts: initialContacts }) {
     setLoading(true);
     try {
       // Vérifiez que cette route existe dans votre Laravel
-      await Inertia.post(`/contacts/${selectedMessage.id}/reply`, {
+      await router.post(`/contacts/${selectedMessage.id}/reply`, {
         reponse: reply,
       });
       
@@ -267,7 +266,7 @@ function Contacts({ contacts: initialContacts }) {
     try {
       
       
-        Inertia.post('/contacts/bulk-delete', { ids: selectedMessages })
+        router.post('/contacts/bulk-delete', { ids: selectedMessages })
       
       
       
@@ -458,7 +457,7 @@ function Contacts({ contacts: initialContacts }) {
                     )}
                   </h2>
                   <button
-                    onClick={() => Inertia.reload()}
+                    onClick={() => router.reload()}
                     className="p-2 bg-aditya-light rounded-lg hover:bg-aditya-light/80 transition"
                     title="Actualiser"
                   >

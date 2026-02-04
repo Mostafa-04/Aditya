@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Inertia } from "@inertiajs/inertia";
-import { usePage } from "@inertiajs/inertia-react";
+import { usePage, router } from "@inertiajs/react";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { 
@@ -42,7 +41,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     setSelectedContacts([]);
     
     try {
-      Inertia.reload({ only: ['archivedContacts'] }, {
+      router.reload({ only: ['archivedContacts'] }, {
         preserveScroll: true,
         preserveState: true,
         onFinish: () => {
@@ -145,7 +144,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
 
     setRestoringId(id);
     try {
-      await Inertia.put(`/contacts/archive/${id}`, {}, {
+      await router.put(`/contacts/archive/${id}`, {}, {
         preserveScroll: true,
         onSuccess: () => {
           MySwal.fire({
@@ -239,7 +238,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     try {
       // Restaurer chaque contact sélectionné
      
-        Inertia.post(`/contacts/bulk-archive`, {ids: selectedContacts}, {
+        router.post(`/contacts/bulk-archive`, {ids: selectedContacts}, {
           preserveScroll: true,
           preserveState: true
         })
