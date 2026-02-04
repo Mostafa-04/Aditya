@@ -134,7 +134,7 @@ export default function Contact() {
             >
               <div className="p-6">
                 <h3 className="text-xl font-bold text-aditya-dark mb-4">
-                  Notre Localisation
+                  Notre Local
                 </h3>
                 <p className="text-gray-600 mb-4">
                   Retrouvez-nous facilement à notre adresse de Casablanca.

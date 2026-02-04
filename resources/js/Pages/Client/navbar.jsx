@@ -19,7 +19,7 @@ export default function Navbar() {
   const contactInfo = [
     { icon: <FaPhoneAlt />, text: "+212 6 23 45 67 89", type: "tel" },
     { icon: <FaEnvelope />, text: " contact@aditya.international", type: "email" },
-    { icon: <FaMapMarkerAlt />, text: "Casablanca, Maroc", location: "Boulevard Ghandi, Espace Ranime etage 2 numéro 2", type: "location" }
+    { icon: <FaMapMarkerAlt />, text: "Casablanca, Maroc", location: "3 Rue Soumaya, Casablanca 20250, Morocco", type: "location" }
   ];
 
   
@@ -134,7 +134,6 @@ export default function Navbar() {
             <ul className="hidden lg:flex items-center gap-1">
               {navItems.map((item, index) => {
                 const id = getLinkId(item.name);
-                console.log(id);
                 const isActive = activeLink === id;
                 const isHovered = hoveredLink === index;
 
@@ -144,7 +143,7 @@ export default function Navbar() {
                       onClick={() => scrollToSection(id)}
                       onMouseEnter={() => setHoveredLink(index)}
                       onMouseLeave={() => setHoveredLink(null)}
-                      className={`relative px-6 py-3 transition-all duration-500 ${
+                      className={`relative cursor-pointer px-6 py-3 transition-all duration-500 ${
                         isActive 
                           ? "text-aditya-primary" 
                           : "text-gray-700 hover:text-aditya-secondary"
@@ -227,7 +226,7 @@ export default function Navbar() {
           
           <div
             className={`lg:hidden transition-all duration-700 ease-in-out ${
-              open ? "max-h-[500px] opacity-100 pb-4" : "max-h-0 opacity-0 overflow-hidden"
+              open ? "max-h-125 opacity-100 pb-4" : "max-h-0 opacity-0 overflow-hidden"
             }`}
           >
             <div className=" backdrop-blur-xl rounded-2xl shadow-2xl shadow-aditya-primary/20 mt-4 p-2 border border-aditya-primary/10">

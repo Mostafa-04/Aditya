@@ -39,8 +39,8 @@ export default function Footer() {
   
   const quickLinks = [
     { name: "Accueil", href: "#accueil" },
-    { name: "À propos", href: "#--propos" },
-    { name: "Services", href: "#Services" },
+    { name: "À propos", href: "#a-propos" },
+    { name: "Services", href: "#services" },
     { name: "Projets", href: "#Projets" },
     { name: "Contact", href: "#contact" }
   ];
@@ -57,16 +57,14 @@ export default function Footer() {
 
   
   const contacts = [
-    { icon: <FaMapMarkerAlt />, text: "3 Rue Soumaya, Casablanca 20250" },
-    { icon: <FaPhone />, text: "+212 6 12 34 56 78" },
-    { icon: <FaEnvelope />, text: " contact@aditya.international" }
+    { icon: <FaMapMarkerAlt />, text: "3 Rue Soumaya, Casablanca 20250", type: "location" },
+    { icon: <FaPhone />, text: "+212 6 12 34 56 78", type: "tel" },
+    { icon: <FaEnvelope />, text: "contact@aditya.international", type: "email" }
   ];
 
   
   const socialLinks = [
-    { icon: <FaTwitter />, label: "Twitter", color: "bg-sky-500 hover:bg-sky-600", link: "#" },
     { icon: <FaLinkedinIn />, label: "LinkedIn", color: "bg-blue-700 hover:bg-blue-800", link: "https://www.linkedin.com/company/adityainternational/" },
-    { icon: <FaWhatsapp />, label: "WhatsApp", color: "bg-green-500 hover:bg-green-600", link: "#" }
   ];
 
   
@@ -223,18 +221,38 @@ export default function Footer() {
               </span>
             </h3>
             <ul className="space-y-4">
-              {contacts.map((contact, index) => (
-                <motion.li
-                  key={index}
-                  whileHover={{ x: 5 }}
-                  className="flex items-start gap-3 text-gray-300 group"
-                >
-                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-linear-to-r group-hover:from-aditya-primary/20 group-hover:to-aditya-secondary/20 transition-all duration-300">
-                    {contact.icon}
-                  </div>
-                  <span className="text-sm pt-1">{contact.text}</span>
-                </motion.li>
-              ))}
+              {contacts.map((contact, index) => {
+                let href = "#";
+
+                if (contact.type === "tel") {
+                  href = `tel:${contact.text.replace(/\s+/g, "")}`;
+                } else if (contact.type === "email") {
+                  href = `mailto:${contact.text.trim()}`;
+                } else if (contact.type === "location") {
+                  const query = encodeURIComponent(contact.text.trim());
+                  href = `https://www.google.com/maps?q=${query}`;
+                }
+
+                return (
+                  <motion.li
+                    key={index}
+                    whileHover={{ x: 5 }}
+                    className="flex items-start gap-3 text-gray-300 group"
+                  >
+                    <a
+                      href={href}
+                      target={contact.type === "location" ? "_blank" : undefined}
+                      rel={contact.type === "location" ? "noopener noreferrer" : undefined}
+                      className="flex items-start gap-3 w-full"
+                    >
+                      <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-linear-to-r group-hover:from-aditya-primary/20 group-hover:to-aditya-secondary/20 transition-all duration-300">
+                        {contact.icon}
+                      </div>
+                      <span className="text-sm pt-1">{contact.text}</span>
+                    </a>
+                  </motion.li>
+                );
+              })}
             </ul>
 
             
@@ -270,7 +288,7 @@ export default function Footer() {
           whileInView={{ width: "100%" }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="h-px bg-linear-to-r from-transparent via-gray-700 to-transparent my-8"
+          className="h-px bg-gray-400 my-8"
         />
 
         
@@ -285,9 +303,6 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <p className="text-gray-400 text-sm">
               &copy; {new Date().getFullYear()} ADITYA TECH. Tous droits réservés.
-            </p>
-            <p className="text-gray-500 text-xs mt-2">
-              Développé avec ❤️ au Maroc
             </p>
           </div>
 
@@ -321,7 +336,7 @@ export default function Footer() {
             whileHover={{ scale: 1.1, y: -5 }}
             whileTap={{ scale: 0.95 }}
             onClick={scrollToTop}
-            className="p-3 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group"
+            className="cursor-pointer p-3 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group"
             aria-label="Retour en haut"
           >
             <FaArrowUp className="text-white" />

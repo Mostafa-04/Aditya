@@ -500,7 +500,7 @@ function Contacts({ contacts: initialContacts }) {
               </div>
 
               
-              <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+              <div className="space-y-3 max-h-125 overflow-y-auto pr-2 custom-scrollbar">
                 {loading ? (
                   <div className="flex justify-center items-center py-12">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-aditya-primary"></div>
@@ -546,7 +546,7 @@ function Contacts({ contacts: initialContacts }) {
                         <div className="flex items-start justify-between pl-8">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
-                              <FiUser className={`flex-shrink-0 ${
+                              <FiUser className={`shrink-0 ${
                                 !msg.isRead ? "text-aditya-primary" : "text-gray-400"
                               }`} />
                               <h3 className={`font-bold truncate ${

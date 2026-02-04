@@ -91,7 +91,7 @@ export default function Services() {
 
         
         <div className="md:hidden flex flex-col items-center">
-          <div className="w-full min-h-[350px] relative">
+          <div className="w-full min-h-87.5 relative">
             {services.map((service, index) => (
               <div
                 key={index}

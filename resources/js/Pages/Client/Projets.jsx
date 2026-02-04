@@ -7,9 +7,6 @@ import { motion } from "framer-motion";
 export default function Projects({ projets = [] }) {
   const carouselRef = useRef(null);
 
-  /* =========================
-     Responsive config
-  ========================== */
   const getItemsPerView = () => {
     if (typeof window === "undefined") return 3;
     if (window.innerWidth < 640) return 1;
@@ -23,9 +20,6 @@ export default function Projects({ projets = [] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardWidth, setCardWidth] = useState(350);
 
-  /* =========================
-     Resize handler
-  ========================== */
   useEffect(() => {
     const handleResize = () => {
       const ipp = getItemsPerView();
@@ -48,18 +42,12 @@ export default function Projects({ projets = [] }) {
 
   const maxIndex = Math.max(0, projets.length - itemsPerPage);
 
-  /* =========================
-     Navigation
-  ========================== */
   const nextSlide = () =>
     setCurrentIndex((prev) => Math.min(prev + 1, maxIndex));
 
   const prevSlide = () =>
     setCurrentIndex((prev) => Math.max(prev - 1, 0));
 
-  /* =========================
-     Swipe mobile
-  ========================== */
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
 
@@ -85,9 +73,6 @@ export default function Projects({ projets = [] }) {
   const getImageUrl = (img) =>
     img ? (img.startsWith("http") ? img : `/storage/${img}`) : "/images/placeholder.png";
 
-  /* =========================
-     Render
-  ========================== */
   return (
     <section id="projets" className="py-20 bg-aditya-light">
       <div className="max-w-7xl mx-auto px-4">
@@ -134,7 +119,7 @@ export default function Projects({ projets = [] }) {
                 {projets.map((project) => (
                   <motion.div
                     key={project.id}
-                    className="flex-shrink-0"
+                    className="shrink-0"
                     style={{ width: cardWidth }}
                     whileHover={{ scale: 1.03 }}
                   >
@@ -154,11 +139,11 @@ export default function Projects({ projets = [] }) {
                       </div>
 
                       
-                      <div className="p-5 flex flex-col flex-grow">
+                      <div className="p-5 flex flex-col grow">
                         <h3 className="text-xl font-bold mb-2 text-aditya-dark">
                           {project.nom}
                         </h3>
-                        <p className="text-gray-600 text-sm flex-grow line-clamp-3">
+                        <p className="text-gray-600 text-sm grow line-clamp-3">
                           {project.description}
                         </p>
 

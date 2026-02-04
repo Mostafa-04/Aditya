@@ -3,7 +3,7 @@ import Navbar from "./navbar";
 import Hero from "./home";
 import About from "./about";
 import Services from "./services";
-import Projects from "./projets";
+import Projects from "./Projets";
 import Contact from "./contacts";
 import Footer from "./footer";
 import { usePage } from '@inertiajs/react';
