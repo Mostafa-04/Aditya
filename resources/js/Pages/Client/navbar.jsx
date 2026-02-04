@@ -15,14 +15,14 @@ export default function Navbar() {
     { name: "Contact", icon: "" }
   ];
 
-  // Contact info
+  
   const contactInfo = [
-    { icon: <FaPhoneAlt />, text: "+212 6 23 45 67 89" },
-    { icon: <FaEnvelope />, text: " contact@aditya.international" },
-    { icon: <FaMapMarkerAlt />, text: "Maroc, Casablanca" }
+    { icon: <FaPhoneAlt />, text: "+212 6 23 45 67 89", type: "tel" },
+    { icon: <FaEnvelope />, text: " contact@aditya.international", type: "email" },
+    { icon: <FaMapMarkerAlt />, text: "Casablanca, Maroc", location: "Boulevard Ghandi, Espace Ranime etage 2 numéro 2", type: "location" }
   ];
 
-  // Smooth scroll
+  
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (!element) return;
@@ -38,7 +38,7 @@ export default function Navbar() {
     setOpen(false);
   };
 
-  // Détection de scroll
+  
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -68,14 +68,30 @@ export default function Navbar() {
       
       <div className="hidden lg:block bg-linear-to-r from-aditya-primary to-aditya-secondary text-white">
         <div className="max-w-7xl mx-auto px-6 py-2">
-          <div className="flex justify-between items-center text-sm">
+          <div className="flex justify-center font-medium items-center text-sm">
             <div className="flex items-center gap-6">
-              {contactInfo.map((info, index) => (
-                <div key={index} className="flex items-center gap-2 hover:text-aditya-light transition-colors duration-300">
-                  <span className="text-xs">{info.icon}</span>
-                  <span className="text-xs">{info.text}</span>
-                </div>
-              ))}
+              {contactInfo.map((info, index) => {
+                let href = "#";
+                if (info.type === "tel") href = `tel:${info.text.replace(/\s+/g, "")}`;
+                else if (info.type === "email") href = `mailto:${info.text.trim()}`;
+                else if (info.type === "location") {
+                  const query = encodeURIComponent(info.location.trim());
+                  href = `https://www.google.com/maps?q=${query}`;
+                }
+
+                return (
+                  <a
+                    key={index}
+                    href={href}
+                    target={info.type === "location" ? "_blank" : undefined}
+                    rel={info.type === "location" ? "noopener noreferrer" : undefined}
+                    className="flex items-center gap-2 hover:text-aditya-light transition-colors duration-300"
+                  >
+                    <span className="text-xs">{info.icon}</span>
+                    <span className="text-xs">{info.text}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

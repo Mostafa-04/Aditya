@@ -6,7 +6,7 @@ const services = [
     icon: <FaLaptopCode />,
     title: "Solutions SaaS",
     description: "Les solutions personnalisables pour répondre aux besoins spécifiques de chaque entreprise.",
-    gradient: "from-aditya-primary/20 to-aditya-secondary/10" // Remplacé aditya par des couleurs standards pour le test, remettez vos variables
+    gradient: "from-aditya-primary/20 to-aditya-secondary/10" 
   },
   {
     icon: <FaBrain />,
@@ -33,7 +33,7 @@ export default function Services() {
   const [visibleCards, setVisibleCards] = useState([]);
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Correction de l'Intersection Observer
+  
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -124,7 +124,7 @@ export default function Services() {
   );
 }
 
-// Composant Carte réutilisable pour éviter la duplication de code
+
 const ServiceCard = ({ service, index, isVisible, refEl }) => {
   return (
     <div

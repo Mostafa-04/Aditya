@@ -41,19 +41,19 @@ function AdminProjects({ projets: initialProjects }) {
   const [isBulkAction, setIsBulkAction] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  // Formulaire Add/Edit
+  
   const { data, setData, post, processing, errors, reset } = useForm({
     id: null,
     nom: "",
     description: "",
     image: null,
-    status: true // true = actif, false = archivé
+    status: true 
   });
 
   const [isEditing, setIsEditing] = useState(false);
   const fileInputRef = useRef(null);
 
-  // Format projects with additional data
+  
   useEffect(() => {
     if (initialProjects) {
       const formattedProjects = initialProjects.map(project => ({
@@ -66,13 +66,13 @@ function AdminProjects({ projets: initialProjects }) {
     }
   }, [initialProjects]);
 
-  // Filter and search projects
+  
   const filteredProjects = projects.filter(project => {
-    // Apply filter
+    
     if (filter === "active" && project.isArchived) return false;
     if (filter === "archived" && !project.isArchived) return false;
     
-    // Apply search
+    
     if (searchTerm) {
       const searchLower = searchTerm.toLowerCase();
       return (
@@ -84,7 +84,7 @@ function AdminProjects({ projets: initialProjects }) {
     return true;
   });
 
-  // Handle individual project selection
+  
   const handleSelectProject = (id) => {
     setSelectedProjects(prev => {
       if (prev.includes(id)) {
@@ -95,7 +95,7 @@ function AdminProjects({ projets: initialProjects }) {
     });
   };
 
-  // Select/Deselect all filtered projects
+  
   const handleSelectAll = () => {
     const filteredIds = filteredProjects.map(project => project.id);
     
@@ -123,7 +123,7 @@ function AdminProjects({ projets: initialProjects }) {
 
 
 
-  // Bulk restore selected projects
+  
 const handleBulkArchive = async () => {
   if (selectedProjects.length === 0) {
     await MySwal.fire({
@@ -160,7 +160,7 @@ const handleBulkArchive = async () => {
       preserveState: true,
 
       onSuccess: () => {
-        // Update local state (sans reload)
+        
         setProjects(prev =>
           prev.map(project =>
             selectedProjects.includes(project.id)
@@ -193,14 +193,14 @@ const handleBulkArchive = async () => {
   );
 };
 
-  // Handle form change
+  
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     if (name === "image" && files && files[0]) {
       const file = files[0];
       setData(name, file);
       
-      // Create preview
+      
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreviewImage(reader.result);
@@ -211,12 +211,12 @@ const handleBulkArchive = async () => {
     }
   };
 
-  // Handle form submit
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsProcessing(true);
     
-    // Créer FormData pour gérer l'image
+    
     const formData = new FormData();
     formData.append('nom', data.nom);
     formData.append('description', data.description);
@@ -227,7 +227,7 @@ const handleBulkArchive = async () => {
 
     try {
       if (data.id) {
-        // Edit project
+        
         await router.post(`/projets/${data.id}`, {
           ...data,
           _method: 'PUT',
@@ -249,7 +249,7 @@ const handleBulkArchive = async () => {
           }
         });
       } else {
-        // Add project
+        
         await post('/projets', formData, {
           preserveScroll: true,
           onSuccess: () => {
@@ -283,7 +283,7 @@ const handleBulkArchive = async () => {
     }
   };
 
-  // Reset form
+  
   const resetForm = () => {
     reset({
       id: null,
@@ -299,7 +299,7 @@ const handleBulkArchive = async () => {
     }
   };
 
-  // Edit project
+  
   const handleEdit = (project) => {
     setData({
       id: project.id,
@@ -311,7 +311,7 @@ const handleBulkArchive = async () => {
     
     setIsEditing(true);
     
-    // Afficher l'image actuelle si elle existe
+    
     if (project.image) {
       const imageUrl = project.image.startsWith('http') 
         ? project.image 
@@ -321,7 +321,7 @@ const handleBulkArchive = async () => {
       setPreviewImage(imageUrl);
     }
     
-    // Scroll to form
+    
     setTimeout(() => {
       const formElement = document.getElementById('project-form');
       if (formElement) {
@@ -330,7 +330,7 @@ const handleBulkArchive = async () => {
     }, 100);
   };
 
-  // Archive project
+  
   const handleArchive = async (id) => {
     const result = await MySwal.fire({
       title: 'Archiver le projet',
@@ -354,7 +354,7 @@ const handleBulkArchive = async () => {
         preserveScroll: true,
         preserveState: true,
         onSuccess: () => {
-          // Mettre à jour localement
+          
           setProjects(prev => prev.map(p => 
             p.id === id ? { ...p, isArchived: true, status: false } : p
           ));
@@ -385,7 +385,7 @@ const handleBulkArchive = async () => {
     }
   };
 
-  // Restore project
+  
   const handleRestore = async (id) => {
     try {
       await router.put(`/projets/${id}`, {
@@ -394,7 +394,7 @@ const handleBulkArchive = async () => {
         preserveScroll: true,
         preserveState: true,
         onSuccess: () => {
-          // Mettre à jour localement
+          
           setProjects(prev => prev.map(p => 
             p.id === id ? { ...p, isArchived: false, status: true } : p
           ));
@@ -425,7 +425,7 @@ const handleBulkArchive = async () => {
     }
   };
 
-  // View project details
+  
   const viewProjectDetails = (project) => {
     const createdAt = new Date(project.createdAt);
     const formattedDate = `${createdAt.getDate().toString().padStart(2, '0')}/${(createdAt.getMonth() + 1).toString().padStart(2, '0')}/${createdAt.getFullYear()}`;
@@ -468,7 +468,7 @@ const handleBulkArchive = async () => {
     });
   };
 
-  // Stats
+  
   const stats = {
     total: projects.length,
     active: projects.filter(p => !p.isArchived).length,
@@ -989,7 +989,7 @@ const handleBulkArchive = async () => {
   );
 }
 
-// Définir le layout pour Inertia
+
 AdminProjects.layout = page => <AdminLayout children={page} />;
 
 export default AdminProjects;

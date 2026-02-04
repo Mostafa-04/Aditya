@@ -1,4 +1,4 @@
-// resources/js/Pages/Admin/Contacts.jsx
+
 import React, { useState, useEffect } from "react";
 import { usePage, router } from "@inertiajs/react";
 import Swal from "sweetalert2";
@@ -40,7 +40,7 @@ function Contacts({ contacts: initialContacts }) {
   const [selectedMessages, setSelectedMessages] = useState([]);
   const [isBulkAction, setIsBulkAction] = useState(false);
 
-  // Format date function
+  
   const formatDate = (dateString) => {
     if (!dateString) return 'Date inconnue';
     const date = new Date(dateString);
@@ -53,24 +53,24 @@ function Contacts({ contacts: initialContacts }) {
     });
   };
 
-  // Mark message as read (fonction optionnelle - à implémenter côté backend si nécessaire)
+  
   const markAsRead = async (id) => {
     try {
-      // Route optionnelle - si vous n'avez pas cette route, commentez cette ligne
-      // await router.patch(`/contacts/${id}/read`);
+      
+      
     } catch (error) {
       console.error("Failed to mark as read:", error);
     }
   };
 
-  // Show message details
+  
   const showMessage = async (id) => {
     const message = messages.find(msg => msg.id === id);
     if (message) {
       setSelectedMessage(message);
       setReply("");
       
-      // Mark as read if not already read
+      
       if (!message.isRead) {
         await markAsRead(id);
         setMessages(prev => prev.map(msg => 
@@ -80,7 +80,7 @@ function Contacts({ contacts: initialContacts }) {
     }
   };
 
-  // Archive single message
+  
   const deleteMessage = async (id) => {
     const result = await MySwal.fire({
       title: 'Supprimer le message',
@@ -104,7 +104,7 @@ function Contacts({ contacts: initialContacts }) {
 
     try {
       setArchiveLoading(true);
-      // Utilisez la même route que dans votre code original
+      
       await router.delete(`/contacts/${id}`);
       
       setSelectedMessage(null);
@@ -135,7 +135,7 @@ function Contacts({ contacts: initialContacts }) {
     }
   };
 
-  // Send reply
+  
   const sendReply = async () => {
     if (!reply.trim()) {
       MySwal.fire({
@@ -153,7 +153,7 @@ function Contacts({ contacts: initialContacts }) {
 
     setLoading(true);
     try {
-      // Vérifiez que cette route existe dans votre Laravel
+      
       await router.post(`/contacts/${selectedMessage.id}/reply`, {
         reponse: reply,
       });
@@ -185,7 +185,7 @@ function Contacts({ contacts: initialContacts }) {
     }
   };
 
-  // Handle individual message selection
+  
   const handleSelectMessage = (id) => {
     setSelectedMessages(prev => {
       if (prev.includes(id)) {
@@ -196,11 +196,11 @@ function Contacts({ contacts: initialContacts }) {
     });
   };
 
-  // Select/Deselect all filtered messages
+  
   const handleSelectAll = () => {
     const filteredIds = filteredMessages.map(msg => msg.id);
     
-    // If all are already selected, deselect all
+    
     const allSelected = filteredIds.every(id => selectedMessages.includes(id));
     
     if (allSelected) {
@@ -218,7 +218,7 @@ function Contacts({ contacts: initialContacts }) {
     }
   };
 
-  // Bulk delete selected messages
+  
   const handleBulkDelete = async () => {
     if (selectedMessages.length === 0) {
       await MySwal.fire({
@@ -293,7 +293,7 @@ function Contacts({ contacts: initialContacts }) {
         color: '#000000'
       });
 
-      // Mettre à jour les messages et réinitialiser la sélection
+      
       setMessages(prev => prev.filter(msg => !selectedMessages.includes(msg.id)));
       setSelectedMessages([]);
       if (selectedMessage && selectedMessages.includes(selectedMessage.id)) {
@@ -315,13 +315,13 @@ function Contacts({ contacts: initialContacts }) {
     }
   };
 
-  // Filter and search messages
+  
   const filteredMessages = messages.filter(msg => {
-    // Apply filter
+    
     if (filter === "unread" && msg.isRead) return false;
     if (filter === "archived" && !msg.archived) return false;
     
-    // Apply search
+    
     if (search) {
       const searchLower = search.toLowerCase();
       return (

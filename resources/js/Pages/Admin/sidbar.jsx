@@ -20,12 +20,12 @@ const MySwal = withReactContent(Swal);
 
 export default function Sidebar() {
   const { url } = usePage();
-  const [open, setOpen] = useState(false); // Mobile toggle
-  const [collapsed, setCollapsed] = useState(false); // Desktop collapse
+  const [open, setOpen] = useState(false); 
+  const [collapsed, setCollapsed] = useState(false); 
   const [unreadCount, setUnreadCount] = useState(3);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  // Fermer la sidebar mobile lors d'un changement de page
+  
   useEffect(() => {
     setOpen(false);
   }, [url]);
@@ -44,7 +44,7 @@ export default function Sidebar() {
     if (result.isConfirmed) {
       setIsLoggingOut(true);
       try {
-        // Utilise DELETE au lieu de POST pour correspondre à la route Laravel
+        
         router.delete('/logout');
       } catch (error) {
         console.error(error);

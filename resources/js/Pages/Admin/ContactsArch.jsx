@@ -34,7 +34,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
   const [selectedContacts, setSelectedContacts] = useState([]);
   const [isRestoringAll, setIsRestoringAll] = useState(false);
 
-  // 🔹 Récupérer les contacts archivés via Inertia
+  
   const fetchArchivedContacts = async () => {
     setLoading(true);
     setError("");
@@ -60,13 +60,13 @@ function ArchivedContacts({ contacts: initialContacts }) {
   };
 
   useEffect(() => {
-    // Mettre à jour les contacts quand les props changent
+    
     if (initialContacts) {
       setContacts(initialContacts);
     }
   }, [initialContacts]);
 
-  // 🔹 Filtrer les contacts
+  
   const filteredContacts = contacts.filter(contact => {
     const matchesSearch = 
       (contact.nom || contact.name || '')?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -84,7 +84,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     return matchesSearch;
   });
 
-  // 🔹 Gérer la sélection individuelle
+  
   const handleSelectContact = (id) => {
     setSelectedContacts(prev => {
       if (prev.includes(id)) {
@@ -95,7 +95,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     });
   };
 
-  // 🔹 Sélectionner/désélectionner tous les contacts filtrés
+  
   const handleSelectAll = () => {
     const filteredIds = filteredContacts.map(contact => contact.id);
     
@@ -116,7 +116,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     }
   };
 
-  // 🔹 Restaurer un seul contact avec Inertia
+  
   const handleRestore = async (id, contactName) => {
     const contact = contacts.find(c => c.id === id);
     const name = contactName || contact?.nom || contact?.name || "Anonyme";
@@ -160,7 +160,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
             }
           });
 
-          // Supprimer le contact restauré de la liste
+          
           setContacts(prev => prev.filter(c => c.id !== id));
           setSelectedContacts(prev => prev.filter(contactId => contactId !== id));
         },
@@ -185,7 +185,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     }
   };
 
-  // 🔹 Restaurer tous les contacts sélectionnés
+  
   const handleRestoreSelected = async () => {
     if (selectedContacts.length === 0) {
       await MySwal.fire({
@@ -236,7 +236,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     setIsRestoringAll(true);
     
     try {
-      // Restaurer chaque contact sélectionné
+      
      
         router.post(`/contacts/bulk-archive`, {ids: selectedContacts}, {
           preserveScroll: true,
@@ -244,7 +244,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
         })
       ;
 
-      // Animation de succès
+      
       await MySwal.fire({
         icon: "success",
         title: `Restauration réussie !`,
@@ -268,7 +268,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
         }
       });
 
-      // Mettre à jour l'UI
+      
       setContacts(prev => prev.filter(c => !selectedContacts.includes(c.id)));
       setSelectedContacts([]);
       
@@ -296,14 +296,14 @@ function ArchivedContacts({ contacts: initialContacts }) {
         confirmButtonColor: "#F56453",
       });
       
-      // Rafraîchir la liste
+      
       fetchArchivedContacts();
     } finally {
       setIsRestoringAll(false);
     }
   };
 
-  // 🔹 Formater la date
+  
   const formatDate = (dateString) => {
     if (!dateString) return "Date inconnue";
     try {
@@ -313,7 +313,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
     }
   };
 
-  // 🔹 Format relatif (il y a...)
+  
   const formatRelativeDate = (dateString) => {
     if (!dateString) return "";
     try {
@@ -326,14 +326,14 @@ function ArchivedContacts({ contacts: initialContacts }) {
     }
   };
 
-  // 🔹 Vérifier si tous les contacts filtrés sont sélectionnés
+  
   const allFilteredSelected = filteredContacts.length > 0 && 
     filteredContacts.every(contact => selectedContacts.includes(contact.id));
 
-  // 🔹 Nombre de contacts sélectionnés
+  
   const selectedCount = selectedContacts.length;
 
-  // 🔹 Squelette de chargement
+  
   const SkeletonLoader = () => (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {[...Array(6)].map((_, i) => (

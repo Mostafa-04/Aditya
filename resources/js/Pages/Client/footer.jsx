@@ -36,7 +36,7 @@ export default function Footer() {
     }
   };
 
-  // Liens rapides
+  
   const quickLinks = [
     { name: "Accueil", href: "#accueil" },
     { name: "À propos", href: "#--propos" },
@@ -45,7 +45,7 @@ export default function Footer() {
     { name: "Contact", href: "#contact" }
   ];
 
-  // Services
+  
   const services = [
     { name: "Développement Web" },
     { name: "Applications Mobile" },
@@ -55,21 +55,21 @@ export default function Footer() {
     { name: "Consulting IT" }
   ];
 
-  // Contacts
+  
   const contacts = [
     { icon: <FaMapMarkerAlt />, text: "3 Rue Soumaya, Casablanca 20250" },
     { icon: <FaPhone />, text: "+212 6 12 34 56 78" },
     { icon: <FaEnvelope />, text: " contact@aditya.international" }
   ];
 
-  // Réseaux sociaux
+  
   const socialLinks = [
     { icon: <FaTwitter />, label: "Twitter", color: "bg-sky-500 hover:bg-sky-600", link: "#" },
     { icon: <FaLinkedinIn />, label: "LinkedIn", color: "bg-blue-700 hover:bg-blue-800", link: "https://www.linkedin.com/company/adityainternational/" },
     { icon: <FaWhatsapp />, label: "WhatsApp", color: "bg-green-500 hover:bg-green-600", link: "#" }
   ];
 
-  // Animation variants
+  
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {

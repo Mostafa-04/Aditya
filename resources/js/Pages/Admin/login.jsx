@@ -20,11 +20,11 @@ export default function Login() {
   const hasShownSuccess = useRef(false);
 
   useEffect(() => {
-    // Gestion des erreurs de formulaire
+    
     if (errors) {
       setFormErrors(errors);
       
-      // Afficher les erreurs globales
+      
       if ((errors.email || errors.password) && !hasShownError.current) {
         Swal.fire({
           icon: 'error',
@@ -37,7 +37,7 @@ export default function Login() {
       }
     }
 
-    // Afficher les messages de succès
+    
     if (flash.success && !hasShownSuccess.current) {
       Swal.fire({
         icon: 'success',
@@ -52,7 +52,7 @@ export default function Login() {
       reset();
     }
 
-    // Réinitialiser les flags lors du démontage
+    
     return () => {
       hasShownError.current = false;
       hasShownSuccess.current = false;
@@ -65,7 +65,7 @@ export default function Login() {
     post('/logine', { preserveScroll: true });
   };
 
-  // Effet de particules décoratives
+  
   useEffect(() => {
     const createParticle = () => {
       const particle = document.createElement('div');
@@ -77,7 +77,7 @@ export default function Login() {
       document.querySelector('.login-container')?.appendChild(particle);
     };
 
-    // Créer quelques particules
+    
     for (let i = 0; i < 15; i++) {
       createParticle();
     }

@@ -33,14 +33,14 @@ function ArchivedProjects({ projets: initialProjects }) {
   const [isRestoringAll, setIsRestoringAll] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState("all");
 
-  // Mettre à jour les projets quand les props changent
+  
   useEffect(() => {
     if (initialProjects) {
       setProjects(initialProjects);
     }
   }, [initialProjects]);
 
-  // 🔹 Fetch archived projects with Inertia
+  
   const fetchArchivedProjects = async () => {
     setLoading(true);
     setError("");
@@ -65,15 +65,15 @@ function ArchivedProjects({ projets: initialProjects }) {
     }
   };
 
-  // 🔹 Filter projects based on search term and filter
+  
   const filteredProjects = projects.filter(project => {
-    // Apply search
+    
     const matchesSearch = searchTerm ? 
       (project.nom || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (project.description || '').toLowerCase().includes(searchTerm.toLowerCase())
       : true;
     
-    // Apply filter
+    
     if (selectedFilter === "recent") {
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
@@ -84,7 +84,7 @@ function ArchivedProjects({ projets: initialProjects }) {
     return matchesSearch;
   });
 
-  // 🔹 Gérer la sélection individuelle d'un projet
+  
   const handleSelectProject = (id) => {
     setSelectedProjects(prev => {
       if (prev.includes(id)) {
@@ -95,7 +95,7 @@ function ArchivedProjects({ projets: initialProjects }) {
     });
   };
 
-  // 🔹 Sélectionner/désélectionner tous les projets filtrés
+  
   const handleSelectAll = () => {
     const filteredIds = filteredProjects.map(project => project.id);
     
@@ -116,7 +116,7 @@ function ArchivedProjects({ projets: initialProjects }) {
     }
   };
 
-  // 🔹 Restaurer un seul projet avec Inertia
+  
   const handleRestore = async (id, projectName) => {
     const confirm = await MySwal.fire({
       title: `Désarchiver "${projectName}" ?`,
@@ -158,7 +158,7 @@ function ArchivedProjects({ projets: initialProjects }) {
             }
           });
 
-          // Remove project from list
+          
           setProjects(prev => prev.filter((p) => p.id !== id));
           setSelectedProjects(prev => prev.filter(projectId => projectId !== id));
         },
@@ -183,7 +183,7 @@ function ArchivedProjects({ projets: initialProjects }) {
     }
   };
 
-  // 🔹 Restaurer tous les projets sélectionnés avec Inertia
+  
   const handleRestoreSelected = async () => {
     if (selectedProjects.length === 0) {
       await MySwal.fire({
@@ -234,7 +234,7 @@ function ArchivedProjects({ projets: initialProjects }) {
     setIsRestoringAll(true);
     
     try {
-      // Restaurer chaque projet sélectionné avec Inertia
+      
       
         await router.post(`/projets/bulk-archive`, {ids: selectedProjects}, {
           preserveScroll: true,
@@ -242,7 +242,7 @@ function ArchivedProjects({ projets: initialProjects }) {
         });
       
 
-      // Animation de succès
+      
       await MySwal.fire({
         icon: "success",
         title: `Désarchivage réussi !`,
@@ -266,7 +266,7 @@ function ArchivedProjects({ projets: initialProjects }) {
         }
       });
 
-      // Mettre à jour l'UI
+      
       setProjects(prev => prev.filter(p => !selectedProjects.includes(p.id)));
       setSelectedProjects([]);
       
@@ -294,14 +294,14 @@ function ArchivedProjects({ projets: initialProjects }) {
         confirmButtonColor: "#F56453",
       });
       
-      // Rafraîchir la liste
+      
       fetchArchivedProjects();
     } finally {
       setIsRestoringAll(false);
     }
   };
 
-  // 🔹 Format date
+  
   const formatDate = (dateString) => {
     if (!dateString) return "Date inconnue";
     return new Date(dateString).toLocaleDateString('fr-FR', {
@@ -311,14 +311,14 @@ function ArchivedProjects({ projets: initialProjects }) {
     });
   };
 
-  // 🔹 Vérifier si tous les projets filtrés sont sélectionnés
+  
   const allFilteredSelected = filteredProjects.length > 0 && 
     filteredProjects.every(project => selectedProjects.includes(project.id));
 
-  // 🔹 Nombre de projets sélectionnés
+  
   const selectedCount = selectedProjects.length;
 
-  // 🔹 Skeleton loading component
+  
   const SkeletonLoader = () => (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {[...Array(6)].map((_, i) => (

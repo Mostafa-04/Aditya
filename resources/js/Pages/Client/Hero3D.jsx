@@ -14,7 +14,7 @@ import {
 function Model(props) {
   const group = useRef();
 
-  // ✅ الطريقة الصحيحة
+  
   const gltf = useGLTF("/Laptop.glb");
 
   useFrame((state) => {
@@ -47,7 +47,7 @@ function Model(props) {
   );
 }
 
-// تحسين التحميل
+
 useGLTF.preload("/Laptop.glb");
 
 /* =======================
