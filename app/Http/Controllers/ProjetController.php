@@ -93,14 +93,14 @@ class ProjetController extends Controller
      * Soft delete (archive) the specified project.
      *
      * @param  int  $id
-     * @return \Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\Response
      */
     public function destroy($id)
     {
         $project = Projet::findOrFail($id);
         $project->update(['status' => false]);
 
-        return redirect()->route('projets.admin');
+        return Inertia::location(route('projets.admin'));
     }
 
     /**
@@ -121,14 +121,14 @@ class ProjetController extends Controller
      * Restore the status of an archived project.
      *
      * @param  int  $id
-     * @return \Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\Response
      */
     public function modifierStatus($id)
     {
         $project = Projet::findOrFail($id);
         $project->update(['status' => true]);
 
-        return redirect()->route('projets.archive.admin');
+        return Inertia::location(route('projets.archive.admin'));
     }
 
     /**

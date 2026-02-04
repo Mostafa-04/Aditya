@@ -884,9 +884,7 @@ const handleBulkArchive = async () => {
                             src={imageUrl}
                             alt={project.nom}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onError={(e) => {
-                              e.target.src = 'https://via.placeholder.com/400x300?text=Image+Non+Disponible';
-                            }}
+                            
                           />
                         ) : (
                           <div className={`w-full h-full flex items-center justify-center transition-all duration-300 ${

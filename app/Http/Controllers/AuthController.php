@@ -81,7 +81,7 @@ class AuthController extends Controller
      * Log out the authenticated admin.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\Response
      */
     public function logout(Request $request)
     {
@@ -90,6 +90,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('index');
+        return Inertia::location(route('login.index'));
     }
 }

@@ -239,7 +239,7 @@ export default function Contact() {
                   disabled={processing}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 bg-linear-to-r from-aditya-primary to-aditya-secondary text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-aditya-primary/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                  className="cursor-pointer w-full py-4 bg-linear-to-r from-aditya-primary to-aditya-secondary text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-aditya-primary/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                 >
                   {processing ? (
                     <>

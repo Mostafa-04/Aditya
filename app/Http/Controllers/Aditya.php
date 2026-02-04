@@ -73,14 +73,14 @@ class Aditya extends Controller
      * Soft delete (archive) a contact by setting its status to false.
      *
      * @param  int  $id
-     * @return \Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\Response
      */
     public function destroyContact($id)
     {
         $contact = Contact::findOrFail($id);
         $contact->update(['status' => false]);
 
-        return redirect()->route('contacts');
+        return Inertia::location(route('contacts'));
     }
 
     /**
@@ -111,14 +111,14 @@ class Aditya extends Controller
      * Restore a contact by setting its status to true.
      *
      * @param  int  $id
-     * @return \Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\Response
      */
     public function modifierStatus($id)
     {
         $contact = Contact::findOrFail($id);
         $contact->update(['status' => true]);
 
-        return redirect()->route('contacts.archive');
+        return Inertia::location(route('contacts.archive'));    
     }
 
     /**

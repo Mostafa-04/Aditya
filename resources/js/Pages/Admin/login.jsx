@@ -2,9 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useForm, usePage } from '@inertiajs/react';
 import Swal from 'sweetalert2';
 import { FiLogIn, FiEye, FiEyeOff, FiMail, FiLock, FiUser } from 'react-icons/fi';
+import { error } from 'three';
 
 export default function Login() {
   const { errors = {}, flash = {} } = usePage().props;
+  console.log(errors);
 
   const { data, setData, post, processing, reset } = useForm({
     email: '',
@@ -21,7 +23,7 @@ export default function Login() {
 
   useEffect(() => {
     
-    if (errors) {
+    if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
       
       
@@ -62,7 +64,7 @@ export default function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
     hasShownError.current = false;
-    post('/logine', { preserveScroll: true });
+    post('/login', { preserveScroll: true });
   };
 
   
@@ -95,7 +97,7 @@ export default function Login() {
         <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-aditya-secondary/10 blur-3xl"></div>
       </div>
 
-      <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-2xl w-full max-w-md border border-white/20 relative z-10 transform transition-all duration-300 hover:shadow-3xl">
+      <div className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-2xl w-full max-w-md border border-white/20 relative z-10 transform transition-all duration-300 hover:shadow-3xl">
         
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 mb-4 ">
@@ -153,8 +155,8 @@ export default function Login() {
                 {showPassword ? <FiEyeOff className="w-5 h-5" /> : <FiEye className="w-5 h-5" />}
               </button>
             </div>
-            {formErrors.password && (
-              <p className="text-red-500 text-sm mt-2 animate-pulse">{formErrors.password}</p>
+            {formErrors.login && (
+              <p className="text-red-500 text-sm mt-2 animate-pulse">{formErrors.login}</p>
             )}
           </div>
 
@@ -187,12 +189,13 @@ export default function Login() {
             disabled={processing}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="w-full bg-linear-to-r from-aditya-primary to-aditya-secondary text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-3 hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
+            className="cursor-pointer w-full bg-linear-to-r from-aditya-primary to-aditya-secondary text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-3 hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
           >
             
             <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
             
-            <FiLogIn className={`w-5 h-5 transition-transform duration-300 ${processing ? 'animate-spin' : isHovered ? 'translate-x-1' : ''}`} />
+            {!processing && <FiLogIn className={`w-5 h-5 transition-transform duration-300 ${processing ? 'animate-spin' : isHovered ? 'translate-x-1' : ''}`} />}
+            
             <span className="relative">
               {processing ? 'Connexion en cours...' : 'Se connecter'}
             </span>
@@ -200,7 +203,7 @@ export default function Login() {
         </form>
 
         
-        <div className="mt-8 pt-6 border-t border-gray-100 text-center">
+        <div className="mt-8 pt-4 border-t border-gray-100 text-center">
           <p className="text-gray-600 text-sm">
             © {new Date().getFullYear()} Aditya Admin Panel. 
             <span className="block mt-1">Tous droits réservés</span>
@@ -209,7 +212,7 @@ export default function Login() {
       </div>
 
       
-      <style jsx>{`
+      <style >{`
         @keyframes float {
           0%, 100% { transform: translateY(0) rotate(0deg); }
           50% { transform: translateY(-20px) rotate(180deg); }

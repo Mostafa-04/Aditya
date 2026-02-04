@@ -93,7 +93,7 @@ Route::prefix('contacts')->group(function () {
  */
 Route::prefix('/')->group(function () {
 
-    Route::post('/register', [AuthController::class, 'register']);
+    //Route::post('/register', [AuthController::class, 'register']);
 
     Route::get('/login', [AuthController::class, 'index'])->name('login.index');
     Route::post('/login', [AuthController::class, 'login'])->name('login');
