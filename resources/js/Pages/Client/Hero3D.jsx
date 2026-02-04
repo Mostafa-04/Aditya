@@ -41,7 +41,7 @@ function Model(props) {
 
   return (
     <group ref={group} {...props}>
-      {/* ✅ المشهد الصحيح */}
+      
       <primitive object={gltf.scene} />
     </group>
   );

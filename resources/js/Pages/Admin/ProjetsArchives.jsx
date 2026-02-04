@@ -342,14 +342,14 @@ function ArchivedProjects({ projets: initialProjects }) {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 p-4 md:p-8">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-7xl mx-auto"
       >
-        {/* Header */}
+        
         <div className="mb-8 md:mb-12">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
             <div>
@@ -398,7 +398,7 @@ function ArchivedProjects({ projets: initialProjects }) {
             </div>
           </div>
 
-          {/* Barre d'actions avec sélection */}
+          
           <AnimatePresence>
             {(selectedCount > 0 || filteredProjects.length > 0) && !loading && (
               <motion.div
@@ -450,7 +450,7 @@ function ArchivedProjects({ projets: initialProjects }) {
                     onClick={handleRestoreSelected}
                     disabled={isRestoringAll}
                     className="flex items-center justify-center gap-3 px-6 py-3 
-                             bg-gradient-to-r from-aditya-primary to-aditya-secondary 
+                             bg-linear-to-r from-aditya-primary to-aditya-secondary 
                              text-white font-semibold rounded-xl hover:from-aditya-secondary 
                              hover:to-aditya-primary hover:shadow-lg transition-all 
                              duration-300 disabled:opacity-50 disabled:cursor-not-allowed 
@@ -473,7 +473,7 @@ function ArchivedProjects({ projets: initialProjects }) {
             )}
           </AnimatePresence>
 
-          {/* Stats */}
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
               <div className="flex items-center gap-4">
@@ -487,12 +487,12 @@ function ArchivedProjects({ projets: initialProjects }) {
               </div>
             </div>
 
-            {/* Carte sélection */}
+            
             {selectedCount > 0 && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-gradient-to-r from-aditya-primary/10 to-aditya-secondary/10 
+                className="bg-linear-to-r from-aditya-primary/10 to-aditya-secondary/10 
                          rounded-2xl p-5 border border-aditya-primary/20 shadow-sm"
               >
                 <div className="flex items-center gap-4">
@@ -507,7 +507,7 @@ function ArchivedProjects({ projets: initialProjects }) {
               </motion.div>
             )}
 
-            {/* Carte filtrage */}
+            
             <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
               <div className="flex items-center gap-4">
                 <div className="p-3 bg-aditya-light rounded-xl">
@@ -522,7 +522,7 @@ function ArchivedProjects({ projets: initialProjects }) {
           </div>
         </div>
 
-        {/* Error State */}
+        
         {error && !loading && (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -543,10 +543,10 @@ function ArchivedProjects({ projets: initialProjects }) {
           </motion.div>
         )}
 
-        {/* Loading State */}
+        
         {loading && <SkeletonLoader />}
 
-        {/* Empty State */}
+        
         <AnimatePresence>
           {!loading && filteredProjects.length === 0 && projects.length === 0 && !error && (
             <motion.div
@@ -586,7 +586,7 @@ function ArchivedProjects({ projets: initialProjects }) {
           )}
         </AnimatePresence>
 
-        {/* Projects Grid */}
+        
         <AnimatePresence>
           {!loading && filteredProjects.length > 0 && (
             <motion.div
@@ -618,7 +618,7 @@ function ArchivedProjects({ projets: initialProjects }) {
                                 : 'border-gray-200 hover:border-aditya-primary/30'
                               }`}
                   >
-                    {/* Checkbox de sélection */}
+                    
                     <div className="absolute top-4 right-4 z-10">
                       <button
                         onClick={() => handleSelectProject(project.id)}
@@ -633,7 +633,7 @@ function ArchivedProjects({ projets: initialProjects }) {
                       </button>
                     </div>
 
-                    {/* Image Container */}
+                    
                     <div className="relative overflow-hidden h-48">
                       {project.image ? (
                         <img
@@ -649,18 +649,18 @@ function ArchivedProjects({ projets: initialProjects }) {
                         <div className={`w-full h-full flex items-center justify-center
                                       transition-all duration-300 ${
                                         isSelected
-                                          ? 'bg-gradient-to-br from-aditya-primary to-aditya-secondary'
-                                          : 'bg-gradient-to-br from-gray-400 to-gray-600'
+                                          ? 'bg-linear-to-br from-aditya-primary to-aditya-secondary'
+                                          : 'bg-linear-to-br from-gray-400 to-gray-600'
                                       }`}>
                           <span className="text-white text-2xl font-bold">
                             {projectName.charAt(0).toUpperCase()}
                           </span>
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent 
+                      <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent 
                                     opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       
-                      {/* Archived Badge */}
+                      
                       <div className="absolute top-4 left-4">
                         <span className="px-3 py-1 bg-gray-800/90 text-white text-xs font-semibold 
                                        rounded-full backdrop-blur-sm">
@@ -668,7 +668,7 @@ function ArchivedProjects({ projets: initialProjects }) {
                         </span>
                       </div>
 
-                      {/* Badge sélection */}
+                      
                       {isSelected && (
                         <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
                           <span className="px-3 py-1 bg-aditya-primary/90 text-white text-xs font-semibold 
@@ -679,7 +679,7 @@ function ArchivedProjects({ projets: initialProjects }) {
                       )}
                     </div>
 
-                    {/* Content */}
+                    
                     <div className="p-5 flex flex-col flex-1">
                       <div className="mb-3">
                         <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
@@ -694,7 +694,7 @@ function ArchivedProjects({ projets: initialProjects }) {
                         </p>
                       </div>
 
-                      {/* Restore Button */}
+                      
                       <motion.button
                         onClick={() => handleRestore(project.id, projectName)}
                         disabled={isRestoring}
@@ -704,7 +704,7 @@ function ArchivedProjects({ projets: initialProjects }) {
                                   rounded-xl font-semibold transition-all duration-300
                                   ${isRestoring
                                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                                    : 'bg-gradient-to-r from-aditya-primary to-aditya-secondary text-white hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg'
+                                    : 'bg-linear-to-r from-aditya-primary to-aditya-secondary text-white hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg'
                                   }`}
                       >
                         {isRestoring ? (
@@ -727,7 +727,7 @@ function ArchivedProjects({ projets: initialProjects }) {
           )}
         </AnimatePresence>
 
-        {/* Search Results Info */}
+        
         {searchTerm && filteredProjects.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}

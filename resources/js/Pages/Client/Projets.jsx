@@ -91,13 +91,13 @@ export default function Projects({ projets = [] }) {
   return (
     <section id="projets" className="py-20 bg-aditya-light">
       <div className="max-w-7xl mx-auto px-4">
-        {/* Title */}
+        
         <div className="text-center mb-14">
                     <div 
-            className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-aditya-primary/10 to-aditya-secondary/10 backdrop-blur-sm border border-aditya-primary/20 mb-4 transition-all duration-1000'
+            className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-linear-to-r from-aditya-primary/10 to-aditya-secondary/10 backdrop-blur-sm border border-aditya-primary/20 mb-4 transition-all duration-1000'
             
           >
-            <span className="w-2 h-2 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></span>
+            <span className="w-2 h-2 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></span>
             <span className="text-sm font-semibold text-aditya-primary tracking-wider">
               NOTRE PROJETS
             </span>
@@ -116,7 +116,7 @@ export default function Projects({ projets = [] }) {
           </div>
         ) : (
           <div className="relative">
-            {/* ===== Carousel ===== */}
+            
             <div
               ref={carouselRef}
               className="overflow-hidden"
@@ -139,7 +139,7 @@ export default function Projects({ projets = [] }) {
                     whileHover={{ scale: 1.03 }}
                   >
                     <div className="bg-white rounded-2xl shadow-lg h-full flex flex-col overflow-hidden border border-aditya-light hover:border-aditya-primary/30 transition-colors">
-                      {/* Image */}
+                      
                       <div className="h-56 overflow-hidden relative">
                         <img
                           src={getImageUrl(project.image)}
@@ -153,7 +153,7 @@ export default function Projects({ projets = [] }) {
                         </div>
                       </div>
 
-                      {/* Content */}
+                      
                       <div className="p-5 flex flex-col flex-grow">
                         <h3 className="text-xl font-bold mb-2 text-aditya-dark">
                           {project.nom}
@@ -178,7 +178,7 @@ export default function Projects({ projets = [] }) {
                           </div>
                         )}
 
-                        {/* Footer */}
+                        
                         <div className="mt-5 flex justify-between items-center">
 
                         </div>
@@ -189,7 +189,7 @@ export default function Projects({ projets = [] }) {
               </div>
             </div>
 
-            {/* ===== Buttons ===== */}
+            
             {projets.length > itemsPerPage && (
               <>
                 <button
@@ -208,7 +208,7 @@ export default function Projects({ projets = [] }) {
               </>
             )}
 
-            {/* ===== Dots Indicator ===== */}
+            
             {projets.length > itemsPerPage && (
               <div className="flex justify-center mt-8 space-x-2">
                 {Array.from({ length: Math.ceil(projets.length / itemsPerPage) }).map((_, i) => (
@@ -217,7 +217,7 @@ export default function Projects({ projets = [] }) {
                     onClick={() => setCurrentIndex(i * itemsPerPage)}
                     className={`h-2 rounded-full transition-all duration-300 ${
                       Math.floor(currentIndex / itemsPerPage) === i
-                        ? 'w-8 bg-gradient-to-r from-aditya-primary to-aditya-secondary'
+                        ? 'w-8 bg-linear-to-r from-aditya-primary to-aditya-secondary'
                         : 'w-2 bg-gray-300 hover:bg-gray-400'
                     }`}
                     aria-label={`Aller au groupe ${i + 1}`}

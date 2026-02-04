@@ -94,11 +94,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-gray-900 to-black text-white overflow-hidden">
-      {/* Éléments décoratifs */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-aditya-primary via-aditya-secondary to-aditya-primary"></div>
+    <footer className="relative bg-linear-to-b from-gray-900 to-black text-white overflow-hidden">
       
-      {/* Particules animées */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-aditya-primary via-aditya-secondary to-aditya-primary"></div>
+      
+      
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
           <motion.div
@@ -127,17 +127,17 @@ export default function Footer() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16"
         >
-          {/* Colonne 1: Logo et description */}
+          
           <motion.div variants={itemVariants} className="space-y-6">
             <div className="flex items-center gap-3 mb-6">
               <div className="relative">
                 <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-lg">
                     <img src="/logo.png" alt="Logo Aditya" className="w-10 h-10 object-contain relative z-10" />
                 </div>
-                <div className="absolute -inset-2 bg-gradient-to-r from-aditya-primary/30 to-aditya-secondary/30 rounded-2xl blur-xl opacity-50"></div>
+                <div className="absolute -inset-2 bg-linear-to-r from-aditya-primary/30 to-aditya-secondary/30 rounded-2xl blur-xl opacity-50"></div>
               </div>
               <div>
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
+                <h2 className="text-2xl font-bold bg-linear-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
                   ADITYA 
                 </h2>
                 <p className="text-sm text-gray-400">Innovation & Excellence</p>
@@ -151,10 +151,10 @@ export default function Footer() {
             
           </motion.div>
 
-          {/* Colonne 2: Liens rapides */}
+          
           <motion.div variants={itemVariants}>
             <h3 className="text-xl font-bold mb-6 pb-2 border-b border-gray-800 inline-block">
-              <span className="bg-gradient-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
                 Navigation
               </span>
             </h3>
@@ -189,10 +189,10 @@ export default function Footer() {
             </ul>
           </motion.div>
 
-          {/* Colonne 3: Services */}
+          
           <motion.div variants={itemVariants}>
             <h3 className="text-xl font-bold mb-6 pb-2 border-b border-gray-800 inline-block">
-              <span className="bg-gradient-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
                 Services
               </span>
             </h3>
@@ -207,7 +207,7 @@ export default function Footer() {
                     <div className="w-1 h-1 bg-aditya-secondary rounded-full"></div>
                     <span className="text-sm">{service.name}</span>
                     <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="w-2 h-2 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></div>
+                      <div className="w-2 h-2 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></div>
                     </div>
                   </div>
                 </motion.li>
@@ -215,10 +215,10 @@ export default function Footer() {
             </ul>
           </motion.div>
 
-          {/* Colonne 4: Contact */}
+          
           <motion.div variants={itemVariants}>
             <h3 className="text-xl font-bold mb-6 pb-2 border-b border-gray-800 inline-block">
-              <span className="bg-gradient-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
                 Contact
               </span>
             </h3>
@@ -229,7 +229,7 @@ export default function Footer() {
                   whileHover={{ x: 5 }}
                   className="flex items-start gap-3 text-gray-300 group"
                 >
-                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-gradient-to-r group-hover:from-aditya-primary/20 group-hover:to-aditya-secondary/20 transition-all duration-300">
+                  <div className="p-2 bg-gray-800/50 rounded-lg group-hover:bg-linear-to-r group-hover:from-aditya-primary/20 group-hover:to-aditya-secondary/20 transition-all duration-300">
                     {contact.icon}
                   </div>
                   <span className="text-sm pt-1">{contact.text}</span>
@@ -237,7 +237,7 @@ export default function Footer() {
               ))}
             </ul>
 
-            {/* Réseaux sociaux */}
+            
             <div className="mt-8">
               <h4 className="text-lg font-semibold mb-4 text-white">Suivez-nous</h4>
               <div className="flex flex-wrap gap-3">
@@ -255,8 +255,8 @@ export default function Footer() {
                     aria-label={social.label}
                   >
                     <span className="relative z-10">{social.icon}</span>
-                    {/* Effet de brillance */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                    
+                    <div className="absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
                   </motion.a>
                 ))}
               </div>
@@ -264,16 +264,16 @@ export default function Footer() {
           </motion.div>
         </motion.div>
 
-        {/* Séparateur */}
+        
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: "100%" }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent my-8"
+          className="h-px bg-linear-to-r from-transparent via-gray-700 to-transparent my-8"
         />
 
-        {/* Bas de footer */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -281,7 +281,7 @@ export default function Footer() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="flex flex-col md:flex-row justify-between items-center gap-6"
         >
-          {/* Copyright */}
+          
           <div className="text-center md:text-left">
             <p className="text-gray-400 text-sm">
               &copy; {new Date().getFullYear()} ADITYA TECH. Tous droits réservés.
@@ -291,7 +291,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Liens légaux */}
+          
           <div className="flex flex-wrap gap-6 text-sm text-gray-400">
             <motion.a
               whileHover={{ scale: 1.05, color: "#fff" }}
@@ -316,23 +316,23 @@ export default function Footer() {
             </motion.a>
           </div>
 
-          {/* Bouton retour en haut */}
+          
           <motion.button
             whileHover={{ scale: 1.1, y: -5 }}
             whileTap={{ scale: 0.95 }}
             onClick={scrollToTop}
-            className="p-3 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group"
+            className="p-3 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group"
             aria-label="Retour en haut"
           >
             <FaArrowUp className="text-white" />
-            {/* Effet de halo */}
-            <div className="absolute inset-0 bg-gradient-to-r from-aditya-primary/30 to-aditya-secondary/30 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            
+            <div className="absolute inset-0 bg-linear-to-r from-aditya-primary/30 to-aditya-secondary/30 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           </motion.button>
         </motion.div>
 
       </div>
 
-      {/* Animation de curseur personnalisé pour les liens */}
+      
       <style jsx>{`
         .hover-effect {
           position: relative;

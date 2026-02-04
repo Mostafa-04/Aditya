@@ -360,14 +360,14 @@ function ArchivedContacts({ contacts: initialContacts }) {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 p-4 md:p-8">
+    <div className="min-h-screen bg-linear-to-b from-gray-50 to-gray-100 p-4 md:p-8">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-7xl mx-auto"
       >
-        {/* En-tête */}
+        
         <div className="mb-8 md:mb-12">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
             <div>
@@ -387,7 +387,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
             </div>
             
             <div className="flex items-center gap-4">
-              {/* Barre de recherche */}
+              
               <div className="relative flex-1 md:flex-none">
                 <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
                 <input
@@ -402,7 +402,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                 />
               </div>
               
-              {/* Bouton actualiser */}
+              
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -418,7 +418,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
             </div>
           </div>
 
-          {/* Barre d'actions avec sélection */}
+          
           <AnimatePresence>
             {(selectedCount > 0 || filteredContacts.length > 0) && !loading && (
               <motion.div
@@ -467,7 +467,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                     onClick={handleRestoreSelected}
                     disabled={isRestoringAll}
                     className="flex items-center justify-center gap-3 px-6 py-3 
-                             bg-gradient-to-r from-aditya-primary to-aditya-secondary 
+                             bg-linear-to-r from-aditya-primary to-aditya-secondary 
                              text-white font-semibold rounded-xl hover:from-aditya-secondary 
                              hover:to-aditya-primary hover:shadow-lg transition-all 
                              duration-300 disabled:opacity-50 disabled:cursor-not-allowed 
@@ -490,9 +490,9 @@ function ArchivedContacts({ contacts: initialContacts }) {
             )}
           </AnimatePresence>
 
-          {/* Statistiques et filtres */}
+          
           <div className="flex flex-col md:flex-row gap-6 mb-8">
-            {/* Carte statistique */}
+            
             <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex-1">
               <div className="flex items-center gap-4">
                 <div className="p-3 bg-aditya-light rounded-xl">
@@ -505,12 +505,12 @@ function ArchivedContacts({ contacts: initialContacts }) {
               </div>
             </div>
 
-            {/* Carte sélection */}
+            
             {selectedCount > 0 && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-gradient-to-r from-aditya-primary/10 to-aditya-secondary/10 
+                className="bg-linear-to-r from-aditya-primary/10 to-aditya-secondary/10 
                          rounded-2xl p-5 border border-aditya-primary/20 shadow-sm flex-1"
               >
                 <div className="flex items-center gap-4">
@@ -528,7 +528,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
           </div>
         </div>
 
-        {/* État d'erreur */}
+        
         {error && !loading && (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -549,10 +549,10 @@ function ArchivedContacts({ contacts: initialContacts }) {
           </motion.div>
         )}
 
-        {/* État de chargement */}
+        
         {loading && <SkeletonLoader />}
 
-        {/* État vide */}
+        
         <AnimatePresence>
           {!loading && filteredContacts.length === 0 && contacts.length === 0 && !error && (
             <motion.div
@@ -592,7 +592,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
           )}
         </AnimatePresence>
 
-        {/* Grille des messages */}
+        
         <AnimatePresence>
           {!loading && filteredContacts.length > 0 && (
             <motion.div
@@ -626,7 +626,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                                 : 'border-gray-200 hover:border-aditya-primary/30'
                               }`}
                   >
-                    {/* Checkbox de sélection */}
+                    
                     <div className="absolute top-4 right-4 z-10">
                       <button
                         onClick={() => handleSelectContact(contact.id)}
@@ -641,15 +641,15 @@ function ArchivedContacts({ contacts: initialContacts }) {
                       </button>
                     </div>
 
-                    {/* En-tête de la carte */}
-                    <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+                    
+                    <div className="p-5 border-b border-gray-100 bg-linear-to-r from-gray-50 to-white">
                       <div className="flex items-start gap-3 mb-3">
                         <div className="relative">
                           <div className={`w-12 h-12 rounded-full flex items-center justify-center 
                                        text-white font-bold transition-all duration-300 ${
                                          isSelected
-                                           ? 'bg-gradient-to-br from-aditya-primary to-aditya-secondary ring-2 ring-aditya-primary/30'
-                                           : 'bg-gradient-to-br from-gray-400 to-gray-600'
+                                           ? 'bg-linear-to-br from-aditya-primary to-aditya-secondary ring-2 ring-aditya-primary/30'
+                                           : 'bg-linear-to-br from-gray-400 to-gray-600'
                                        }`}>
                             {(firstName?.charAt(0) + (lastName?.charAt(0) || '')).toUpperCase() || <FaUser />}
                           </div>
@@ -669,7 +669,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                         </div>
                       </div>
 
-                      {/* Informations supplémentaires */}
+                      
                       <div className="flex flex-wrap gap-3 text-sm">
                         {contact.phone && (
                           <div className="flex items-center gap-1 text-gray-600">
@@ -684,7 +684,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                       </div>
                     </div>
 
-                    {/* Contenu du message */}
+                    
                     <div className="p-5 flex-1">
                       <div className="mb-4">
                         <h4 className="text-sm font-semibold text-gray-500 mb-2">
@@ -694,8 +694,8 @@ function ArchivedContacts({ contacts: initialContacts }) {
                           <div className={`absolute -left-4 top-0 bottom-0 w-1 rounded-full 
                                        transition-opacity duration-300 ${
                                          isSelected
-                                           ? 'opacity-100 bg-gradient-to-b from-aditya-primary to-aditya-secondary'
-                                           : 'opacity-0 group-hover:opacity-100 bg-gradient-to-b from-aditya-primary to-aditya-secondary'
+                                           ? 'opacity-100 bg-linear-to-b from-aditya-primary to-aditya-secondary'
+                                           : 'opacity-0 group-hover:opacity-100 bg-linear-to-b from-aditya-primary to-aditya-secondary'
                                        }`} />
                           <p className="text-gray-600 text-sm leading-relaxed line-clamp-4">
                             {contact.message || "Aucun message"}
@@ -703,7 +703,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                         </div>
                       </div>
 
-                      {/* Date complète */}
+                      
                       <div className="text-xs text-gray-400 mt-4 pt-4 border-t border-gray-100">
                         <div className="flex items-center gap-1">
                           <FaCalendarAlt />
@@ -712,7 +712,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                       </div>
                     </div>
 
-                    {/* Bouton de restauration individuel */}
+                    
                     <div className="p-5 pt-0">
                       <motion.button
                         onClick={() => handleRestore(contact.id, contactName)}
@@ -723,7 +723,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
                                   rounded-xl font-semibold transition-all duration-300
                                   ${isRestoring
                                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                                    : 'bg-gradient-to-r from-aditya-primary to-aditya-secondary text-white hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg'
+                                    : 'bg-linear-to-r from-aditya-primary to-aditya-secondary text-white hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg'
                                   }`}
                       >
                         {isRestoring ? (
@@ -746,7 +746,7 @@ function ArchivedContacts({ contacts: initialContacts }) {
           )}
         </AnimatePresence>
 
-        {/* Informations sur les résultats */}
+        
         {searchTerm && filteredContacts.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}

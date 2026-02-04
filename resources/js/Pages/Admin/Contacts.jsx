@@ -343,7 +343,7 @@ function Contacts({ contacts: initialContacts }) {
   return (
     <div className="min-h-screen bg-aditya-light p-4 md:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
+        
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
@@ -356,7 +356,7 @@ function Contacts({ contacts: initialContacts }) {
               </p>
             </div>
 
-            {/* Stats */}
+            
             <div className="flex flex-wrap gap-4">
               <div className="bg-white px-4 py-3 rounded-2xl shadow-lg border border-gray-200">
                 <div className="flex items-center gap-3">
@@ -382,9 +382,9 @@ function Contacts({ contacts: initialContacts }) {
                 </div>
               </div>
 
-              {/* Selection Stats */}
+              
               {selectedMessages.length > 0 && (
-                <div className="bg-gradient-to-r from-aditya-primary to-aditya-secondary px-4 py-3 rounded-2xl shadow-lg">
+                <div className="bg-linear-to-r from-aditya-primary to-aditya-secondary px-4 py-3 rounded-2xl shadow-lg">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
                       <FiLayers className="text-white w-5 h-5" />
@@ -400,9 +400,9 @@ function Contacts({ contacts: initialContacts }) {
           </div>
         </div>
 
-        {/* Bulk Actions Bar */}
+        
         {selectedMessages.length > 0 && (
-          <div className="bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-2xl shadow-lg p-4 mb-6">
+          <div className="bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-2xl shadow-lg p-4 mb-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-3">
@@ -426,7 +426,7 @@ function Contacts({ contacts: initialContacts }) {
                 <button
                   onClick={handleBulkDelete}
                   disabled={isBulkAction}
-                  className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl font-medium transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl font-medium transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isBulkAction ? (
                     <FiRefreshCw className="animate-spin" />
@@ -441,10 +441,10 @@ function Contacts({ contacts: initialContacts }) {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Sidebar - Messages List */}
+          
           <div className="lg:col-span-1">
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-200">
-              {/* Stats and Filters */}
+              
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-xl font-bold text-aditya-dark flex items-center gap-2">
@@ -465,7 +465,7 @@ function Contacts({ contacts: initialContacts }) {
                   </button>
                 </div>
 
-                {/* Select All Button */}
+                
                 {filteredMessages.length > 0 && (
                   <div className="mb-4">
                     <button
@@ -484,7 +484,7 @@ function Contacts({ contacts: initialContacts }) {
                   </div>
                 )}
 
-                {/* Search and Filter */}
+                
                 <div className="space-y-4">
                   <div className="relative">
                     <input
@@ -499,7 +499,7 @@ function Contacts({ contacts: initialContacts }) {
                 </div>
               </div>
 
-              {/* Messages List */}
+              
               <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
                 {loading ? (
                   <div className="flex justify-center items-center py-12">
@@ -522,13 +522,13 @@ function Contacts({ contacts: initialContacts }) {
                         onClick={() => showMessage(msg.id)}
                         className={`group p-4 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-[1.02] relative ${
                           selectedMessage?.id === msg.id
-                            ? "bg-gradient-to-r from-aditya-light to-aditya-light/80 border-2 border-aditya-primary shadow-lg"
+                            ? "bg-linear-to-r from-aditya-light to-aditya-light/80 border-2 border-aditya-primary shadow-lg"
                             : isSelected
-                              ? "bg-gradient-to-r from-aditya-light/80 to-aditya-light/60 border-2 border-aditya-primary"
+                              ? "bg-linear-to-r from-aditya-light/80 to-aditya-light/60 border-2 border-aditya-primary"
                               : "bg-aditya-light hover:bg-aditya-light/80 border border-gray-200"
                         } ${!msg.isRead ? "border-l-4 border-l-aditya-primary" : ""}`}
                       >
-                        {/* Selection Checkbox */}
+                        
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -591,7 +591,7 @@ function Contacts({ contacts: initialContacts }) {
             </div>
           </div>
 
-          {/* Main Content - Message Details */}
+          
           <div className="lg:col-span-2">
             <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 h-full border border-gray-200">
               {!selectedMessage ? (
@@ -608,11 +608,11 @@ function Contacts({ contacts: initialContacts }) {
                 </div>
               ) : (
                 <>
-                  {/* Message Header */}
+                  
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-8 pb-6 border-b border-gray-200">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-aditya-primary to-aditya-secondary rounded-xl flex items-center justify-center">
+                        <div className="w-12 h-12 bg-linear-to-br from-aditya-primary to-aditya-secondary rounded-xl flex items-center justify-center">
                           <span className="text-white font-bold text-lg">
                             {(selectedMessage.nom?.charAt(0) || '')}{(selectedMessage.prenom?.charAt(0) || '')}
                           </span>
@@ -641,13 +641,13 @@ function Contacts({ contacts: initialContacts }) {
                       </div>
                     </div>
 
-                    {/* Action Buttons */}
+                    
                     <div className="flex flex-col sm:flex-row gap-3">
                       <button
                         onClick={() => handleSelectMessage(selectedMessage.id)}
                         className={`flex items-center gap-2 px-5 py-2.5 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg ${
                           selectedMessages.includes(selectedMessage.id)
-                            ? 'bg-gradient-to-r from-aditya-primary to-aditya-secondary text-white'
+                            ? 'bg-linear-to-r from-aditya-primary to-aditya-secondary text-white'
                             : 'bg-aditya-light text-aditya-dark hover:bg-aditya-light/80'
                         }`}
                       >
@@ -667,7 +667,7 @@ function Contacts({ contacts: initialContacts }) {
                       <button
                         onClick={() => deleteMessage(selectedMessage.id)}
                         disabled={archiveLoading}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+                        className="flex items-center gap-2 px-5 py-2.5 bg-linear-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
                       >
                         {archiveLoading ? (
                           <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -681,7 +681,7 @@ function Contacts({ contacts: initialContacts }) {
                     </div>
                   </div>
 
-                  {/* Message Content */}
+                  
                   <div className="mb-8">
                     <h4 className="text-lg font-bold text-aditya-dark mb-4 flex items-center gap-2">
                       <FiMessageSquare />
@@ -694,7 +694,7 @@ function Contacts({ contacts: initialContacts }) {
                     </div>
                   </div>
 
-                  {/* Reply Section */}
+                  
                   <div>
                     <h4 className="text-lg font-bold text-aditya-dark mb-4 flex items-center gap-2">
                       <FiCornerUpLeft />
@@ -713,7 +713,7 @@ function Contacts({ contacts: initialContacts }) {
                         <button
                           onClick={sendReply}
                           disabled={loading || !reply.trim()}
-                          className="flex items-center gap-3 px-8 py-3.5 bg-gradient-to-r from-aditya-primary to-aditya-secondary hover:from-aditya-primary/90 hover:to-aditya-secondary/90 text-white rounded-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg"
+                          className="flex items-center gap-3 px-8 py-3.5 bg-linear-to-r from-aditya-primary to-aditya-secondary hover:from-aditya-primary/90 hover:to-aditya-secondary/90 text-white rounded-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg"
                         >
                           {loading ? (
                             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -734,7 +734,7 @@ function Contacts({ contacts: initialContacts }) {
         </div>
       </div>
 
-      {/* Custom Scrollbar Styles */}
+      
       <style jsx>{`
         .custom-scrollbar {
           scrollbar-width: thin;

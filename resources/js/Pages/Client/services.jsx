@@ -59,10 +59,10 @@ export default function Services() {
 
   return (
     <section id="services" className="relative py-16 md:py-24 px-4 overflow-hidden bg-gray-50">
-      {/* Background Decor */}
+      
 
       <div className="relative max-w-7xl mx-auto">
-        {/* Header */}
+        
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-aditya-primary/10 border border-aditya-primary/20 mb-4">
             <span className="w-2 h-2 bg-aditya-primary rounded-full animate-pulse"></span>
@@ -76,7 +76,7 @@ export default function Services() {
           </p>
         </div>
 
-        {/* --- VERSION DESKTOP (Grille) --- */}
+        
         <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, index) => (
             <ServiceCard 
@@ -89,7 +89,7 @@ export default function Services() {
           ))}
         </div>
 
-        {/* --- VERSION MOBILE (Carousel) --- */}
+        
         <div className="md:hidden flex flex-col items-center">
           <div className="w-full min-h-[350px] relative">
             {services.map((service, index) => (
@@ -104,7 +104,7 @@ export default function Services() {
             ))}
           </div>
 
-          {/* Navigation Mobile */}
+          
           <div className="flex items-center gap-6 mt-8">
             <button onClick={prevSlide} className="p-4 rounded-full bg-white shadow-md text-aditya-primary active:scale-90 transition-transform">
               <FaChevronLeft />
@@ -134,7 +134,7 @@ const ServiceCard = ({ service, index, isVisible, refEl }) => {
         isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
       }`}
     >
-      <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl`} />
+      <div className={`absolute inset-0 bg-linear-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl`} />
       
       <div className="relative z-10">
         <div className="w-20 h-20 mb-6 mx-auto rounded-2xl bg-blue-50 flex items-center justify-center text-3xl text-aditya-primary group-hover:bg-aditya-primary group-hover:text-white transition-all duration-500 rotate-3 group-hover:rotate-12 shadow-inner">
@@ -148,7 +148,7 @@ const ServiceCard = ({ service, index, isVisible, refEl }) => {
         </p>
       </div>
       
-      {/* Petits points décoratifs */}
+      
       <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-blue-200" />
       <div className="absolute bottom-4 left-4 w-2 h-2 rounded-full bg-purple-200" />
     </div>

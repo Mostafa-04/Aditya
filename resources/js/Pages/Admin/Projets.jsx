@@ -486,7 +486,7 @@ const handleBulkArchive = async () => {
   return (
     <div className="min-h-screen bg-aditya-light p-4 md:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
+        
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
@@ -499,7 +499,7 @@ const handleBulkArchive = async () => {
               </p>
             </div>
             
-            {/* Stats */}
+            
             <div className="flex flex-wrap gap-4">
               <div className="bg-white px-4 py-3 rounded-2xl shadow-lg border border-gray-200">
                 <div className="flex items-center gap-3">
@@ -525,9 +525,9 @@ const handleBulkArchive = async () => {
                 </div>
               </div>
 
-              {/* Selection Stats */}
+              
               {selectedCount > 0 && (
-                <div className="bg-gradient-to-r from-aditya-primary to-aditya-secondary px-4 py-3 rounded-2xl shadow-lg">
+                <div className="bg-linear-to-r from-aditya-primary to-aditya-secondary px-4 py-3 rounded-2xl shadow-lg">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
                       <FiLayers className="text-white w-5 h-5" />
@@ -544,7 +544,7 @@ const handleBulkArchive = async () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Sidebar - Formulaire */}
+          
           <div className="lg:col-span-1">
             <div id="project-form" className="bg-white rounded-2xl shadow-xl p-6 sticky top-8 border border-gray-200">
               <div className="flex items-center justify-between mb-6">
@@ -564,7 +564,7 @@ const handleBulkArchive = async () => {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Image Preview */}
+                
                 {previewImage && (
                   <div className="relative mb-4">
                     <img
@@ -589,7 +589,7 @@ const handleBulkArchive = async () => {
                   </div>
                 )}
 
-                {/* Nom */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Nom du projet *
@@ -611,7 +611,7 @@ const handleBulkArchive = async () => {
                   {errors.nom && <p className="text-red-500 text-sm mt-1">{errors.nom}</p>}
                 </div>
 
-                {/* Description */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Description *
@@ -633,7 +633,7 @@ const handleBulkArchive = async () => {
                   {errors.description && <p className="text-red-500 text-sm mt-1">{errors.description}</p>}
                 </div>
 
-                {/* Image Upload */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     {isEditing ? "Nouvelle image (optionnel)" : "Image du projet"}
@@ -664,7 +664,7 @@ const handleBulkArchive = async () => {
                   {errors.image && <p className="text-red-500 text-sm mt-1">{errors.image}</p>}
                 </div>
 
-                {/* Status */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Statut
@@ -681,14 +681,14 @@ const handleBulkArchive = async () => {
                   {errors.status && <p className="text-red-500 text-sm mt-1">{errors.status}</p>}
                 </div>
 
-                {/* Submit Button */}
+                
                 <button
                   type="submit"
                   disabled={processing || isProcessing}
                   className={`w-full flex items-center justify-center gap-3 py-3.5 rounded-xl font-bold text-white transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none ${
                     isEditing 
-                      ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600' 
-                      : 'bg-gradient-to-r from-aditya-primary to-aditya-secondary hover:from-aditya-primary/90 hover:to-aditya-secondary/90'
+                      ? 'bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600' 
+                      : 'bg-linear-to-r from-aditya-primary to-aditya-secondary hover:from-aditya-primary/90 hover:to-aditya-secondary/90'
                   } shadow-lg`}
                 >
                   {processing || isProcessing ? (
@@ -707,11 +707,11 @@ const handleBulkArchive = async () => {
             </div>
           </div>
 
-          {/* Main Content - Liste des projets */}
+          
           <div className="lg:col-span-3">
-            {/* Bulk Actions Bar */}
+            
             {selectedCount > 0 && (
-              <div className="bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-2xl shadow-lg p-4 mb-6">
+              <div className="bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-2xl shadow-lg p-4 mb-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-3">
@@ -738,7 +738,7 @@ const handleBulkArchive = async () => {
                         type="button"
                         onClick={handleBulkArchive}
                         disabled={isBulkAction}
-                        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl font-medium transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl font-medium transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <FiArchive />
                         Archiver {selectedCount}
@@ -750,7 +750,7 @@ const handleBulkArchive = async () => {
                         type="button"
                         onClick={handleBulkRestore}
                         disabled={isBulkAction}
-                        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white rounded-xl font-medium transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white rounded-xl font-medium transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <FiRefreshCw />
                         Restaurer {selectedCount}
@@ -761,11 +761,11 @@ const handleBulkArchive = async () => {
               </div>
             )}
 
-            {/* Search and Filter Bar */}
+            
             <div className="bg-white rounded-2xl shadow-lg p-4 mb-6 border border-gray-200">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  {/* Select All */}
+                  
                   {filteredProjects.length > 0 && (
                     <button
                       type="button"
@@ -783,7 +783,7 @@ const handleBulkArchive = async () => {
                     </button>
                   )}
 
-                  {/* Search */}
+                  
                   <div className="relative flex-1 max-w-md">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <FiSearch className="text-gray-400" />
@@ -798,14 +798,14 @@ const handleBulkArchive = async () => {
                   </div>
                 </div>
 
-                {/* Filter Buttons */}
+                
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setFilter("all")}
                     className={`px-4 py-2 rounded-xl font-medium transition ${
                       filter === "all" 
-                        ? "bg-gradient-to-r from-aditya-primary to-aditya-secondary text-white" 
+                        ? "bg-linear-to-r from-aditya-primary to-aditya-secondary text-white" 
                         : "bg-aditya-light text-aditya-dark hover:bg-aditya-light/80"
                     }`}
                   >
@@ -816,7 +816,7 @@ const handleBulkArchive = async () => {
                     onClick={() => setFilter("active")}
                     className={`px-4 py-2 rounded-xl font-medium transition ${
                       filter === "active" 
-                        ? "bg-gradient-to-r from-emerald-500 to-green-500 text-white" 
+                        ? "bg-linear-to-r from-emerald-500 to-green-500 text-white" 
                         : "bg-aditya-light text-aditya-dark hover:bg-aditya-light/80"
                     }`}
                   >
@@ -827,7 +827,7 @@ const handleBulkArchive = async () => {
                     onClick={() => setFilter("archived")}
                     className={`px-4 py-2 rounded-xl font-medium transition ${
                       filter === "archived" 
-                        ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white" 
+                        ? "bg-linear-to-r from-amber-500 to-orange-500 text-white" 
                         : "bg-aditya-light text-aditya-dark hover:bg-aditya-light/80"
                     }`}
                   >
@@ -837,7 +837,7 @@ const handleBulkArchive = async () => {
               </div>
             </div>
 
-            {/* Projects Grid */}
+            
             {loading ? (
               <div className="flex justify-center items-center py-20">
                 <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-aditya-primary"></div>
@@ -877,7 +877,7 @@ const handleBulkArchive = async () => {
                             : "border-gray-200"
                       }`}
                     >
-                      {/* Project Image */}
+                      
                       <div className="relative h-48 overflow-hidden">
                         {imageUrl ? (
                           <img
@@ -891,14 +891,14 @@ const handleBulkArchive = async () => {
                         ) : (
                           <div className={`w-full h-full flex items-center justify-center transition-all duration-300 ${
                             isSelected
-                              ? "bg-gradient-to-br from-aditya-light to-aditya-light/80"
-                              : "bg-gradient-to-br from-gray-100 to-gray-200"
+                              ? "bg-linear-to-br from-aditya-light to-aditya-light/80"
+                              : "bg-linear-to-br from-gray-100 to-gray-200"
                           }`}>
                             <HiOutlinePhotograph className="w-16 h-16 text-gray-300" />
                           </div>
                         )}
                         
-                        {/* Selection Checkbox */}
+                        
                         <button
                           type="button"
                           onClick={() => handleSelectProject(project.id)}
@@ -911,7 +911,7 @@ const handleBulkArchive = async () => {
                           {isSelected ? <FiCheckCircle className="w-5 h-5" /> : <FiCheckCircle className="w-5 h-5" />}
                         </button>
                         
-                        {/* Status Badge */}
+                        
                         <div className={`absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold ${
                           project.isArchived
                             ? "bg-amber-500 text-white"
@@ -920,7 +920,7 @@ const handleBulkArchive = async () => {
                           {project.isArchived ? "Archivé" : "Actif"}
                         </div>
                         
-                        {/* View Button */}
+                        
                         <button
                           type="button"
                           onClick={() => viewProjectDetails(project)}
@@ -930,7 +930,7 @@ const handleBulkArchive = async () => {
                         </button>
                       </div>
 
-                      {/* Project Content */}
+                      
                       <div className="p-6">
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex-1">
@@ -943,13 +943,13 @@ const handleBulkArchive = async () => {
                           </div>
                         </div>
 
-                        {/* Actions */}
+                        
                         <div className="flex justify-between pt-4 border-t border-gray-100">
                           <div className="flex gap-2">
                             <button
                               type="button"
                               onClick={() => handleEdit(project)}
-                              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105"
+                              className="flex items-center gap-2 px-4 py-2 bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105"
                             >
                               <FiEdit2 />
                               
@@ -959,7 +959,7 @@ const handleBulkArchive = async () => {
                               <button
                                 type="button"
                                 onClick={() => handleRestore(project.id)}
-                                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105"
+                                className="flex items-center gap-2 px-4 py-2 bg-linear-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105"
                               >
                                 <FiRefreshCw />
                                 Restaurer
@@ -968,7 +968,7 @@ const handleBulkArchive = async () => {
                               <button
                                 type="button"
                                 onClick={() => handleArchive(project.id)}
-                                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105"
+                                className="flex items-center gap-2 px-4 py-2 bg-linear-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white rounded-xl transition-all duration-200 transform hover:scale-105"
                               >
                                 <FiArchive />
                                 

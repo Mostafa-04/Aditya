@@ -68,7 +68,7 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* --- BOUTON MOBILE (Haut Droite) --- */}
+      
       <div className="md:hidden fixed top-4 right-4 z-[100]">
         <button 
           onClick={() => setOpen(!open)}
@@ -80,7 +80,7 @@ export default function Sidebar() {
         </button>
       </div>
 
-      {/* --- OVERLAY (Mobile uniquement) --- */}
+      
       {open && (
         <div 
           className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[80]"
@@ -88,7 +88,7 @@ export default function Sidebar() {
         />
       )}
 
-      {/* --- SIDEBAR --- */}
+      
       <aside
         className={`
           /* Positionnement */
@@ -106,7 +106,7 @@ export default function Sidebar() {
           ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
         `}
       >
-        {/* Header Logo */}
+        
         <div className={`p-6 flex items-center gap-3 border-b border-white/10 ${collapsed ? 'md:justify-center' : ''}`}>
           <div className="min-w-[40px] h-10 rounded-lg flex items-center justify-center font-bold text-xl">
             <img
@@ -121,7 +121,7 @@ export default function Sidebar() {
           </div>
         </div>
 
-        {/* Bouton Réduire (Desktop uniquement) */}
+        
         <button
           onClick={() => setCollapsed(!collapsed)}
           className="hidden md:flex absolute -right-3 top-20 w-6 h-6 bg-aditya-primary rounded-full items-center justify-center text-white shadow-lg hover:scale-110 transition-transform"
@@ -129,7 +129,7 @@ export default function Sidebar() {
           {collapsed ? <FaChevronRight size={10} /> : <FaChevronLeft size={10} />}
         </button>
 
-        {/* Navigation */}
+        
         <nav className="flex-1 p-4 space-y-2 mt-4 overflow-y-auto">
           {menuItems.map((item, index) => (
             <Link
@@ -150,7 +150,7 @@ export default function Sidebar() {
                   {item.badge}
                 </span>
               )}
-              {/* Tooltip on Hover when Collapsed */}
+              
               {collapsed && (
                 <div className="fixed left-24 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none hidden md:block">
                   {item.name}
@@ -160,7 +160,7 @@ export default function Sidebar() {
           ))}
         </nav>
 
-        {/* Logout */}
+        
         <div className="p-4 border-t border-white/10">
           <button
             onClick={handleLogout}

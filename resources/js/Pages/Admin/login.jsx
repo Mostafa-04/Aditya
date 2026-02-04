@@ -88,27 +88,27 @@ export default function Login() {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-aditya-light via-white to-aditya-light/50 p-4 relative overflow-hidden login-container">
-      {/* Background pattern */}
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-aditya-light via-white to-aditya-light/50 p-4 relative overflow-hidden login-container">
+      
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-10 left-10 w-64 h-64 rounded-full bg-aditya-primary/10 blur-3xl"></div>
         <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-aditya-secondary/10 blur-3xl"></div>
       </div>
 
       <div className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-2xl w-full max-w-md border border-white/20 relative z-10 transform transition-all duration-300 hover:shadow-3xl">
-        {/* Logo/Header */}
+        
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 mb-4 ">
             <img src="/logo.png" alt="Logo" />
           </div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
+          <h1 className="text-3xl font-bold bg-linear-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
             Connexion Admin
           </h1>
           <p className="text-gray-600 mt-2">Accédez à votre espace d'administration</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Email Field */}
+          
           <div className="group">
             <div className="relative">
               <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-aditya-primary transition-colors duration-300">
@@ -130,7 +130,7 @@ export default function Login() {
             )}
           </div>
 
-          {/* Password Field */}
+          
           <div className="group">
             <div className="relative">
               <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-aditya-primary transition-colors duration-300">
@@ -158,7 +158,7 @@ export default function Login() {
             )}
           </div>
 
-          {/* Remember Me & Forgot Password */}
+          
           <div className="flex items-center justify-between">
             <label className="flex items-center gap-3 cursor-pointer group">
               <div className="relative">
@@ -181,16 +181,16 @@ export default function Login() {
             
           </div>
 
-          {/* Submit Button */}
+          
           <button
             type="submit"
             disabled={processing}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="w-full bg-gradient-to-r from-aditya-primary to-aditya-secondary text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-3 hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
+            className="w-full bg-linear-to-r from-aditya-primary to-aditya-secondary text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-3 hover:from-aditya-secondary hover:to-aditya-primary hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
           >
-            {/* Shine effect */}
-            <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+            
+            <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
             
             <FiLogIn className={`w-5 h-5 transition-transform duration-300 ${processing ? 'animate-spin' : isHovered ? 'translate-x-1' : ''}`} />
             <span className="relative">
@@ -199,7 +199,7 @@ export default function Login() {
           </button>
         </form>
 
-        {/* Footer */}
+        
         <div className="mt-8 pt-6 border-t border-gray-100 text-center">
           <p className="text-gray-600 text-sm">
             © {new Date().getFullYear()} Aditya Admin Panel. 
@@ -208,7 +208,7 @@ export default function Login() {
         </div>
       </div>
 
-      {/* Animation CSS */}
+      
       <style jsx>{`
         @keyframes float {
           0%, 100% { transform: translateY(0) rotate(0deg); }

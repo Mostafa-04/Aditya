@@ -70,7 +70,7 @@ export default function Contact() {
     {
       icon: <FaClock className="w-5 h-5" />,
       title: "Heures d'Ouverture",
-      details: "Lun - Ven: 9h00 - 18h00",
+      details: "Lun - Ven: 9h30 - 17h30",
     },
   ];
 
@@ -93,9 +93,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="min-h-screen bg-gradient-to-b from-aditya-light to-white py-12 px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="min-h-screen bg-linear-to-b from-aditya-light to-white py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        {/* En-tête */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -103,10 +102,10 @@ export default function Contact() {
           className="text-center mb-12"
         >
                                 <div 
-            className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-aditya-primary/10 to-aditya-secondary/10 backdrop-blur-sm border border-aditya-primary/20 mb-4 transition-all duration-1000'
+            className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-linear-to-r from-aditya-primary/10 to-aditya-secondary/10 backdrop-blur-sm border border-aditya-primary/20 mb-4 transition-all duration-1000'
             
           >
-            <span className="w-2 h-2 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></span>
+            <span className="w-2 h-2 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></span>
             <span className="text-sm font-semibold text-aditya-primary tracking-wider">
               NOTRE Contact
             </span>
@@ -125,11 +124,9 @@ export default function Contact() {
           animate="visible"
           className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12"
         >
-          {/* Côté gauche : Informations de contact */}
           <motion.div variants={itemVariants} className="space-y-8">
 
 
-            {/* Carte de la carte */}
             <motion.div
               variants={itemVariants}
               whileHover={{ scale: 1.01 }}
@@ -153,12 +150,11 @@ export default function Contact() {
                   loading="lazy"
                   className="absolute inset-0"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent pointer-events-none"></div>
+                <div className="absolute inset-0 bg-linear-to-t from-white/10 to-transparent pointer-events-none"></div>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Côté droit : Formulaire */}
           <motion.div variants={itemVariants}>
             <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 lg:p-10">
               <h2 className="text-2xl font-bold text-aditya-dark mb-2">
@@ -169,7 +165,6 @@ export default function Contact() {
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Noms */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="relative">
                     <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-aditya-primary">
@@ -200,7 +195,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* Email */}
                 <div className="relative">
                   <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-aditya-primary">
                     <FaEnvelope />
@@ -215,7 +209,6 @@ export default function Contact() {
                   />
                 </div>
 
-                {/* Sujet */}
                 <div className="relative">
                   <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-aditya-primary">
                     <FaHeading />
@@ -230,7 +223,6 @@ export default function Contact() {
                   />
                 </div>
 
-                {/* Message */}
                 <div className="relative">
                   <textarea
                     placeholder="Votre message..."
@@ -242,13 +234,12 @@ export default function Contact() {
                   />
                 </div>
 
-                {/* Bouton d'envoi */}
                 <motion.button
                   type="submit"
                   disabled={processing}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 bg-gradient-to-r from-aditya-primary to-aditya-secondary text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-aditya-primary/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                  className="w-full py-4 bg-linear-to-r from-aditya-primary to-aditya-secondary text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-aditya-primary/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                 >
                   {processing ? (
                     <>
@@ -264,7 +255,6 @@ export default function Contact() {
                 </motion.button>
               </form>
 
-              {/* Note */}
               <p className="text-sm text-gray-500 mt-6 text-center">
                 Nous traitons votre demande dans un délai de 24 à 48 heures.
               </p>

@@ -65,8 +65,8 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top contact bar - visible only on desktop */}
-      <div className="hidden lg:block bg-gradient-to-r from-aditya-primary to-aditya-secondary text-white">
+      
+      <div className="hidden lg:block bg-linear-to-r from-aditya-primary to-aditya-secondary text-white">
         <div className="max-w-7xl mx-auto px-6 py-2">
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-6">
@@ -81,7 +81,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main navbar */}
+      
       <nav
         className={`sticky top-0 z-50 transition-all duration-700 ${
           scrolled
@@ -91,7 +91,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Logo avec animation */}
+            
             <div 
               className="flex items-center cursor-pointer group"
               onClick={() => scrollToSection("accueil")}
@@ -104,17 +104,17 @@ export default function Navbar() {
                     scrolled ? "scale-90" : "scale-100"
                   } group-hover:scale-110`}
                 />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-aditya-primary to-aditya-secondary opacity-0 group-hover:opacity-20 blur-md transition-opacity duration-500"></div>
+                <div className="absolute inset-0 rounded-full bg-linear-to-r from-aditya-primary to-aditya-secondary opacity-0 group-hover:opacity-20 blur-md transition-opacity duration-500"></div>
               </div>
               <div className="ml-3">
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
+                <h1 className="text-2xl font-bold bg-linear-to-r from-aditya-primary to-aditya-secondary bg-clip-text text-transparent">
                   Aditya
                 </h1>
                
               </div>
             </div>
 
-            {/* Desktop navigation */}
+            
             <ul className="hidden lg:flex items-center gap-1">
               {navItems.map((item, index) => {
                 const id = getLinkId(item.name);
@@ -143,28 +143,28 @@ export default function Navbar() {
                         </span>
                       </div>
 
-                      {/* Animated background */}
+                      
                       <div className={`
                         absolute inset-0 -z-10 rounded-xl transition-all duration-500
                         ${isActive 
-                          ? 'bg-gradient-to-r from-aditya-primary/10 to-aditya-secondary/10' 
+                          ? 'bg-linear-to-r from-aditya-primary/10 to-aditya-secondary/10' 
                           : isHovered 
-                            ? 'bg-gradient-to-r from-aditya-primary/5 to-aditya-secondary/5' 
+                            ? 'bg-linear-to-r from-aditya-primary/5 to-aditya-secondary/5' 
                             : ''
                         }
                       `}></div>
 
-                      {/* Bottom line animation */}
+                      
                       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2">
                         <div className={`
-                          w-0 h-1 bg-gradient-to-r from-aditya-primary to-aditya-secondary 
+                          w-0 h-1 bg-linear-to-r from-aditya-primary to-aditya-secondary 
                           rounded-full transition-all duration-500
                           ${isActive || isHovered ? 'w-full' : ''}
                           ${isHovered ? 'scale-110' : ''}
                         `}></div>
                       </div>
 
-                      {/* Floating effect */}
+                      
                       {isHovered && (
                         <div className="absolute -top-1 -right-1 w-2 h-2 bg-aditya-primary rounded-full animate-ping"></div>
                       )}
@@ -174,41 +174,41 @@ export default function Navbar() {
               })}
             </ul>
 
-            {/* Mobile menu button avec animation améliorée */}
+            
             <button
               className="lg:hidden relative w-12 h-12 flex flex-col items-center justify-center group"
               onClick={() => setOpen(!open)}
               aria-label="Menu mobile"
             >
-              {/* Animated background circle */}
+              
               <div className={`
                 absolute w-10 h-10 rounded-full transition-all duration-500
                 ${open 
-                  ? 'bg-gradient-to-r from-aditya-primary/20 to-aditya-secondary/20 scale-100' 
-                  : 'group-hover:bg-gradient-to-r from-aditya-primary/10 to-aditya-secondary/10 scale-0 group-hover:scale-100'
+                  ? 'bg-linear-to-r from-aditya-primary/20 to-aditya-secondary/20 scale-100' 
+                  : 'group-hover:bg-linear-to-r from-aditya-primary/10 to-aditya-secondary/10 scale-0 group-hover:scale-100'
                 }
               `}></div>
 
-              {/* Hamburger lines avec animation */}
+              
               <span
-                className={`absolute w-6 h-0.5 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-full transform transition-all duration-500 ${
+                className={`absolute w-6 h-0.5 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-full transform transition-all duration-500 ${
                   open ? "rotate-45 translate-y-0" : "-translate-y-2"
                 }`}
               />
               <span
-                className={`absolute w-6 h-0.5 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-full transition-all duration-300 ${
+                className={`absolute w-6 h-0.5 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-full transition-all duration-300 ${
                   open ? "opacity-0 scale-0" : "opacity-100 scale-100"
                 }`}
               />
               <span
-                className={`absolute w-6 h-0.5 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-full transform transition-all duration-500 ${
+                className={`absolute w-6 h-0.5 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-full transform transition-all duration-500 ${
                   open ? "-rotate-45 translate-y-0" : "translate-y-2"
                 }`}
               />
             </button>
           </div>
 
-          {/* Mobile menu avec animations */}
+          
           <div
             className={`lg:hidden transition-all duration-700 ease-in-out ${
               open ? "max-h-[500px] opacity-100 pb-4" : "max-h-0 opacity-0 overflow-hidden"
@@ -216,7 +216,7 @@ export default function Navbar() {
           >
             <div className=" backdrop-blur-xl rounded-2xl shadow-2xl shadow-aditya-primary/20 mt-4 p-2 border border-aditya-primary/10">
 
-              {/* Navigation mobile */}
+              
               <ul className="flex flex-col gap-2">
                 {navItems.map((item, index) => {
                   const id = getLinkId(item.name);
@@ -228,8 +228,8 @@ export default function Navbar() {
                         onClick={() => scrollToSection(id)}
                         className={`flex items-center gap-4 px-5 py-4 rounded-xl transition-all duration-300 w-full text-left
                           ${isActive
-                            ? "bg-gradient-to-r from-aditya-primary/15 to-aditya-secondary/15 text-aditya-primary shadow-lg"
-                            : "text-gray-700 hover:text-aditya-primary hover:bg-gradient-to-r hover:from-aditya-primary/5 hover:to-aditya-secondary/5"
+                            ? "bg-linear-to-r from-aditya-primary/15 to-aditya-secondary/15 text-aditya-primary shadow-lg"
+                            : "text-gray-700 hover:text-aditya-primary hover:bg-linear-to-r hover:from-aditya-primary/5 hover:to-aditya-secondary/5"
                           }`}
                         style={{ transitionDelay: `${index * 50}ms` }}
                       >
@@ -245,7 +245,7 @@ export default function Navbar() {
                           )}
                         </div>
                         {isActive && (
-                          <div className="w-2 h-2 bg-gradient-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></div>
+                          <div className="w-2 h-2 bg-linear-to-r from-aditya-primary to-aditya-secondary rounded-full animate-pulse"></div>
                         )}
                       </button>
                     </li>
