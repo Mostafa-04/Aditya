@@ -2,154 +2,180 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Contact;
-use App\Models\Projet;
-use App\Mail\ContactReplyMail;
-use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+
+use App\Models\Contact;
+use App\Mail\ContactReplyMail;
 
 class Aditya extends Controller
 {
-    
-        public function indexContact()
+    /**
+     * Display a listing of active contacts for the admin panel.
+     *
+     * @return \Inertia\Response
+     */
+    public function indexContact()
     {
         $contacts = Contact::where('status', true)->latest()->get();
+
         return Inertia::render('Admin/Contacts', [
-            'contacts' => $contacts
+            'contacts' => $contacts,
         ]);
     }
 
     /**
-     * Client : envoyer message
-     * POST /api/contacts
+     * Store a new contact message from the client.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-public function storeContact(Request $request)
-{
-    $validated = $request->validate([
-        'nom' => 'required|string|max:100',
-        'prenom' => 'required|string|max:100',
-        'email' => 'required|email|max:255',
-        'sujet' => 'required|string|max:150',
-        'message' => 'required|string',
-    ]);
+    public function storeContact(Request $request)
+    {
+        $validated = $request->validate([
+            'nom' => 'required|string|max:100',
+            'prenom' => 'required|string|max:100',
+            'email' => 'required|email|max:255',
+            'sujet' => 'required|string|max:150',
+            'message' => 'required|string',
+        ]);
 
-    $contact = Contact::create([
-        'nom' => $validated['nom'],
-        'prenom' => $validated['prenom'],
-        'email' => $validated['email'],
-        'sujet' => $validated['sujet'],
-        'message' => $validated['message'],
-        'status' => true,
-    ]);
-    // أرسل JSON فقط
-return redirect()->back()->with('success', 'Message envoyé avec succès!');
+        Contact::create([
+            'nom' => $validated['nom'],
+            'prenom' => $validated['prenom'],
+            'email' => $validated['email'],
+            'sujet' => $validated['sujet'],
+            'message' => $validated['message'],
+            'status' => true,
+        ]);
 
-}
-
+        return redirect()->back()->with('success', 'Message envoyé avec succès!');
+    }
 
     /**
-     * Admin : voir message
-     * GET /api/contacts/{id}
+     * Display a single active contact for the admin panel.
+     *
+     * @param  int  $id
+     * @return \Inertia\Response
      */
     public function showContact($id)
     {
-        $contact=Contact::where('status', true)->findOrFail($id);
-                return Inertia::render('Admin/Contacts', [
-            'contact' => $contact
-        ]);
+        $contact = Contact::where('status', true)->findOrFail($id);
 
+        return Inertia::render('Admin/Contacts', [
+            'contact' => $contact,
+        ]);
     }
-        /**
-     * Admin : "supprimer" => status = false
-     * DELETE /api/contacts/{id}
+
+    /**
+     * Soft delete (archive) a contact by setting its status to false.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroyContact($id)
     {
         $contact = Contact::findOrFail($id);
-
-        $contact->update([
-            'status' => false
-        ]);
-
-        return Inertia::location(route('contacts'));
-    }
-        public function reply(Request $request, $id)
-    {
-        $request->validate([
-            'reponse' => 'required|string'
-        ]);
-
-        $contact = Contact::findOrFail($id);
-
-        // إرسال الإيميل فقط (بدون تخزين)
-        Mail::to($contact->email)->send(
-            new ContactReplyMail($contact, $request->reponse)
-        );
-        $contact->update([
-            'status' => false
-        ]);
+        $contact->update(['status' => false]);
 
         return redirect()->route('contacts');
     }
 
-        public function modifierStatus($id)
+    /**
+     * Reply to a contact message via email and archive it.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function reply(Request $request, $id)
     {
+        $request->validate([
+            'reponse' => 'required|string',
+        ]);
+
         $contact = Contact::findOrFail($id);
 
-        $contact->update([
-            'status' => true
-        ]);
+        Mail::to($contact->email)->send(
+            new ContactReplyMail($contact, $request->reponse)
+        );
 
-        return Inertia::location(route('contacts.archive'));
+        $contact->update(['status' => false]);
+
+        return redirect()->route('contacts');
     }
-            public function archive()
+
+    /**
+     * Restore a contact by setting its status to true.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function modifierStatus($id)
     {
-       
-            $contacts = Contact::where('status', false)
-                ->latest()
-                ->get();
-        
-            return Inertia::render('Admin/ContactsArch', [
-                'contacts' => $contacts
-            ]);
+        $contact = Contact::findOrFail($id);
+        $contact->update(['status' => true]);
+
+        return redirect()->route('contacts.archive');
     }
+
+    /**
+     * Display a listing of archived contacts.
+     *
+     * @return \Inertia\Response
+     */
+    public function archive()
+    {
+        $contacts = Contact::where('status', false)->latest()->get();
+
+        return Inertia::render('Admin/ContactsArch', [
+            'contacts' => $contacts,
+        ]);
+    }
+
+    /**
+     * Soft delete multiple contacts (bulk archive).
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function bulkDestroy(Request $request)
-{
-    $ids = $request->input('ids', []);
+    {
+        $ids = $request->input('ids', []);
 
-    if (empty($ids)) {
-        return back()->withErrors([
-            'message' => 'Aucun contact sélectionné'
-        ]);
+        if (empty($ids)) {
+            return back()->withErrors([
+                'message' => 'Aucun contact sélectionné',
+            ]);
+        }
+
+        Contact::whereIn('id', $ids)->update(['status' => false]);
+
+        return redirect()->route('contacts')
+            ->with('success', count($ids) . ' contact(s) archivé(s) avec succès');
     }
 
-    // Archiver les contacts
-    Contact::whereIn('id', $ids)->update([
-        'status' => false
-    ]);
-
-    return redirect()
-    ->route('contacts')
-        ->with('success', count($ids) . ' projet(s) archivé(s) avec succès');
-}
+    /**
+     * Restore multiple archived contacts (bulk unarchive).
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function bulkArchive(Request $request)
-{
-    $ids = $request->input('ids', []);
+    {
+        $ids = $request->input('ids', []);
 
-    if (empty($ids)) {
-        return back()->withErrors([
-            'message' => 'Aucun contact sélectionné'
-        ]);
+        if (empty($ids)) {
+            return back()->withErrors([
+                'message' => 'Aucun contact sélectionné',
+            ]);
+        }
+
+        Contact::whereIn('id', $ids)->update(['status' => true]);
+
+        return redirect()->route('contacts.archive')
+            ->with('success', count($ids) . ' contact(s) désarchivé(s) avec succès');
     }
-
-    // Archiver les contacts
-    Contact::whereIn('id', $ids)->update([
-        'status' => true
-    ]);
-
-    return redirect()
-    ->route('contacts.archive')
-        ->with('success', count($ids) . ' projet(s) archivé(s) avec succès');
-}
 }

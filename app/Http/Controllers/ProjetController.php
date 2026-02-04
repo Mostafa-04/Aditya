@@ -1,29 +1,47 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Projet;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use App\Models\Projet;
+use Illuminate\Http\Request;
 
 class ProjetController extends Controller
 {
+    /**
+     * Display a listing of active projects for the admin panel.
+     *
+     * @return \Inertia\Response
+     */
     public function indexAdmin()
     {
         $projets = Projet::where('status', true)->latest()->get()->toArray();
+
         return Inertia::render('Admin/Projets', [
-            'projets' => $projets
+            'projets' => $projets,
         ]);
     }
 
+    /**
+     * Display a listing of active projects for the client page.
+     *
+     * @return \Inertia\Response
+     */
+    public function index()
+    {
+        $projets = Projet::where('status', true)->latest()->get()->toArray();
 
-    public function index(){
-                $projets = Projet::where('status', true)->latest()->get()->toArray();
         return Inertia::render('Client/page', [
-            'projets' => $projets
+            'projets' => $projets,
         ]);
     }
 
+    /**
+     * Store a newly created project in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -38,106 +56,137 @@ class ProjetController extends Controller
 
         $data['status'] = true;
 
-        $project = Projet::create($data);
+        Projet::create($data);
 
-        return Inertia::location(route('projets.admin'));
+        return redirect()->route('projets.admin');
     }
 
-public function update(Request $request, $id)
-{
-    $project = Projet::findOrFail($id);
+    /**
+     * Update the specified project in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update(Request $request, $id)
+    {
+        $project = Projet::findOrFail($id);
 
-    $data = $request->validate([
-        'nom' => 'required|string|max:255',
-        'description' => 'required|string',
-        'image' => 'nullable|image|max:2048',
-    ]);
+        $data = $request->validate([
+            'nom' => 'required|string|max:255',
+            'description' => 'required|string',
+            'image' => 'nullable|image|max:2048',
+        ]);
 
-    // ✅ فقط إذا وُجدت صورة
-    if ($request->hasFile('image')) {
-        $data['image'] = $request->file('image')->store('projets', 'public');
-    } else {
-        // ❌ لا نلمس image
-        unset($data['image']);
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('projets', 'public');
+        } else {
+            unset($data['image']);
+        }
+
+        $project->update($data);
+
+        return redirect()->route('projets.admin');
     }
 
-    $project->update($data);
-
-return Inertia::location(route('projets.admin'));
-}
-
-
-
+    /**
+     * Soft delete (archive) the specified project.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function destroy($id)
     {
         $project = Projet::findOrFail($id);
         $project->update(['status' => false]);
-        return Inertia::location(route('projets.admin'));
+
+        return redirect()->route('projets.admin');
     }
 
-        public function archive()
+    /**
+     * Display a listing of archived projects.
+     *
+     * @return \Inertia\Response
+     */
+    public function archive()
     {
         $projets = Projet::where('status', false)->latest()->get();
+
         return Inertia::render('Admin/ProjetsArchives', [
-            'projets' => $projets
+            'projets' => $projets,
         ]);
     }
-        public function modifierStatus($id)
+
+    /**
+     * Restore the status of an archived project.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function modifierStatus($id)
     {
         $project = Projet::findOrFail($id);
         $project->update(['status' => true]);
-        
-        return Inertia::location(route('projetsarch.admin'));
+
+        return redirect()->route('projets.archive.admin');
     }
 
-        public function show($id)
+    /**
+     * Display the specified project details for the client page.
+     *
+     * @param  int  $id
+     * @return \Inertia\Response
+     */
+    public function show($id)
     {
-        
-            $projets = Projet::where('status', true)->findOrFail($id);
-            return Inertia::render('Pages/Client/projetDetails', [
-                'projets' => $projets
+        $projets = Projet::where('status', true)->findOrFail($id);
+
+        return Inertia::render('Pages/Client/projetDetails', [
+            'projets' => $projets,
+        ]);
+    }
+
+    /**
+     * Soft delete multiple projects (bulk archive).
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function bulkDestroy(Request $request)
+    {
+        $ids = $request->input('ids', []);
+
+        if (empty($ids)) {
+            return back()->withErrors([
+                'message' => 'Aucun projet sélectionné',
             ]);
+        }
+
+        Projet::whereIn('id', $ids)->update(['status' => false]);
+
+        return redirect()->route('projets.admin')
+            ->with('success', count($ids) . ' projet(s) archivé(s) avec succès');
     }
 
-    // Dans ProjetController.php
-public function bulkDestroy(Request $request)
-{
-    $ids = $request->input('ids', []);
+    /**
+     * Restore multiple archived projects (bulk unarchive).
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function bulkArchive(Request $request)
+    {
+        $ids = $request->input('ids', []);
 
-    if (empty($ids)) {
-        return back()->withErrors([
-            'message' => 'Aucun projet sélectionné'
-        ]);
+        if (empty($ids)) {
+            return back()->withErrors([
+                'message' => 'Aucun projet sélectionné',
+            ]);
+        }
+
+        Projet::whereIn('id', $ids)->update(['status' => true]);
+
+        return redirect()->route('projets.archive.admin')
+            ->with('success', count($ids) . ' projet(s) désarchivé(s) avec succès');
     }
-
-    // Archiver les projets
-    Projet::whereIn('id', $ids)->update([
-        'status' => false
-    ]);
-
-    return redirect()
-    ->route('projets.admin')
-        ->with('success', count($ids) . ' projet(s) archivé(s) avec succès');
-}
-
-public function bulkArchive(Request $request)
-{
-    $ids = $request->input('ids', []);
-
-    if (empty($ids)) {
-        return back()->withErrors([
-            'message' => 'Aucun projet sélectionné'
-        ]);
-    }
-
-    // Archiver les projets
-    Projet::whereIn('id', $ids)->update([
-        'status' => true
-    ]);
-
-    return redirect()
-    ->route('projetsarch.admin')
-        ->with('success', count($ids) . ' projet(s) desarchivé(s) avec succès');
-}
-
 }
