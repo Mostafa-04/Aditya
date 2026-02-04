@@ -6,33 +6,101 @@ use App\Http\Controllers\Aditya;
 use App\Http\Controllers\ProjetController;
 use App\Http\Controllers\AuthController;
 
-Route::get('/', [ProjetController::class, 'index'])->name('client/page');
+Route::get('/', [ProjetController::class, 'index'])->name('client.page');
 
-Route::get('/projets/archive', [ProjetController::class, 'archive'])->name('projetsarch.admin')->middleware('auth'); // Projets archivés
-Route::get('/projets/admin', [ProjetController::class, 'indexAdmin'])->name('projets.admin')->middleware('auth');          // Tous projets actifs
-Route::get('/projets/{id}', [ProjetController::class, 'show'])->middleware('auth');      // Voir projet spécifique
-Route::post('/projets', [ProjetController::class, 'store'])->middleware('auth');         // Ajouter projet
-Route::put('/projets/{id}', [ProjetController::class, 'update'])->name('projets.update')->middleware('auth');   // Modifier projet
-Route::delete('/projets/{id}', [ProjetController::class, 'destroy'])->middleware('auth'); // "Supprimer" projet
-Route::put('/projets/archive/{id}', [ProjetController::class, 'modifierStatus'])->middleware('auth');// Restaurer projet archivé
-Route::post('/projets/bulk-delete', [ProjetController::class, 'bulkDestroy'])->middleware('auth');
-Route::post('/projets/bulk-archive', [ProjetController::class, 'bulkArchive'])->middleware('auth');
- 
+/**
+ * --------------------------------------------------------------------------
+ * Projet Administration Routes
+ * --------------------------------------------------------------------------
+ *
+ * All routes in this group:
+ * - Require authenticated users
+ * - Are prefixed with /projets
+ * - Use the "projets." name prefix
+ *
+ * These routes handle project management including listing, CRUD operations,
+ * archiving, restoring, and bulk actions.
+ */
+Route::middleware('auth')->prefix('projets')->name('projets.')->group(function () {
 
-Route::get('/contacts/archive', [Aditya::class, 'archive'])->name('contacts.archive')->middleware('auth'); // Contacts archivés
-Route::get('/contacts', [Aditya::class, 'indexContact'])->name('contacts')->middleware('auth');          // Tous contacts actifs
-Route::post('/contacts', [Aditya::class, 'storeContact'])->name('contact.store');
-Route::get('/contacts/{id}', [Aditya::class, 'showContact'])->middleware('auth');
-Route::delete('/contacts/{id}', [Aditya::class, 'destroyContact'])->middleware('auth');
-Route::post('/contacts/{id}/reply', [Aditya::class, 'reply'])->middleware('auth');
-Route::put('/contacts/archive/{id}', [Aditya::class, 'modifierStatus']); // Restaurer contact archivé
-Route::post('/contacts/bulk-delete', [Aditya::class, 'bulkDestroy'])->middleware('auth');
-Route::post('/contacts/bulk-archive', [Aditya::class, 'bulkArchive'])->middleware('auth');
+    Route::get('/admin', [ProjetController::class, 'indexAdmin'])->name('admin');
+    Route::get('/archive', [ProjetController::class, 'archive'])->name('archive.admin');
+    Route::get('/{id}', [ProjetController::class, 'show']);
+
+    Route::post('/', [ProjetController::class, 'store']);
+    Route::post('/bulk-delete', [ProjetController::class, 'bulkDestroy']);
+    Route::post('/bulk-archive', [ProjetController::class, 'bulkArchive']);
+
+    Route::put('/{id}', [ProjetController::class, 'update'])->name('update');
+    Route::put('/archive/{id}', [ProjetController::class, 'modifierStatus']);
+
+    Route::delete('/{id}', [ProjetController::class, 'destroy']);
+});
 
 
-Route::get('/login', [AuthController::class, 'index'])->name('index');
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/logine', [AuthController::class, 'login'])->name('logine');
-Route::delete('/logout', [AuthController::class, 'logout'])->middleware('auth');
+/**
+ * --------------------------------------------------------------------------
+ * Contact Management Routes
+ * --------------------------------------------------------------------------
+ *
+ * Routes responsible for handling contact messages submitted by users.
+ * Includes:
+ * - Public contact form submission
+ * - Admin contact listing and viewing
+ * - Archiving and restoring contacts
+ * - Deleting and bulk operations
+ * - Sending replies to contacts
+ *
+ * Most routes require authentication except storing a new contact message.
+ */
+Route::prefix('contacts')->group(function () {
+
+    Route::post('/', [Aditya::class, 'storeContact'])->name('contact.store');
+
+    Route::middleware('auth')->group(function () {
+
+        Route::get('/', [Aditya::class, 'indexContact'])->name('contacts');
+        Route::get('/archive', [Aditya::class, 'archive'])->name('contacts.archive');
+        Route::get('/{id}', [Aditya::class, 'showContact']);
+
+        Route::post('/{id}/reply', [Aditya::class, 'reply']);
+        Route::post('/bulk-delete', [Aditya::class, 'bulkDestroy']);
+        Route::post('/bulk-archive', [Aditya::class, 'bulkArchive']);
+
+        Route::put('/archive/{id}', [Aditya::class, 'modifierStatus']);
+
+        Route::delete('/{id}', [Aditya::class, 'destroyContact']);
+    });
+});
+
+
+/**
+ * --------------------------------------------------------------------------
+ * Authentication Routes
+ * --------------------------------------------------------------------------
+ *
+ * Handles user authentication lifecycle:
+ * - User registration
+ * - User login (form display + submission)
+ * - User logout
+ *
+ * Public routes:
+ *   - Register
+ *   - Login (form + submit)
+ *
+ * Protected routes:
+ *   - Logout (requires authenticated user)
+ */
+Route::prefix('/')->group(function () {
+
+    Route::post('/register', [AuthController::class, 'register']);
+
+    Route::get('/login', [AuthController::class, 'index'])->name('login.index');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+    Route::middleware('auth')->group(function () {
+        Route::delete('/logout', [AuthController::class, 'logout']);
+    });
+});
 
 
