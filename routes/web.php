@@ -7,7 +7,6 @@ use App\Http\Controllers\ProjetController;
 use App\Http\Controllers\AuthController;
 
 Route::get('/', [ProjetController::class, 'index'])->name('client/page');
-Route::get('/exemple', [Aditya::class, 'ee'])->name('ee');
 
 Route::get('/projets/archive', [ProjetController::class, 'archive'])->name('projetsarch.admin')->middleware('auth'); // Projets archivés
 Route::get('/projets/admin', [ProjetController::class, 'indexAdmin'])->name('projets.admin')->middleware('auth');          // Tous projets actifs

@@ -11,9 +11,7 @@ use Inertia\Inertia;
 
 class Aditya extends Controller
 {
-    public function ee(){
-        return Inertia::render('Client/exemple');
-    }
+    
         public function indexContact()
     {
         $contacts = Contact::where('status', true)->latest()->get();
